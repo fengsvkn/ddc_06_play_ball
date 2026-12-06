@@ -1,101 +1,99 @@
 # 剑玉 S600 视觉策略工程
 
-本项目把已训练的策略、用户量化的 YOLO、相机标定、轨迹滤波和参考轨迹生成整理成可检查的本地工程。版本：0.2.0，2026-12-06。
+当前版本 **0.2.2 · 2026-12-06**。本项目整理现有视觉 ONNX、用户量化的 YOLO HBM、335L 标定、RGB轨迹估计和六轴真机推理入口。新版视觉适配、有限漏检预测、执行缓冲、异步日志和故障恢复工具已纳入工程；ONNX权重沿用原版本。
 
-**先双击 `本地检查.cmd`，或运行下面的命令。** `validation` 中已经保存本次测试、轨迹可视化视频和历史仿真材料。S600 独立部署目录已建立；本轮板端依赖、输入和控制时序验收进度见 `docs/板端部署记录.md`。默认入口仍不使能电机。
+当前方案是实验版本，**真实接球成功尚未确认**。策略读取RGB检测和编码器构建的33维特征；单目三维位置包含摆动平面先验。它不是直接读取整帧RGB的端到端网络。完整说明见 [当前策略](docs/当前策略.md)，逐批结果见 [当前验证记录](validation/current_strategy_20261206.json)。
 
 ## 推理流程
 
 ```mermaid
 flowchart LR
-    RGB[335L RGB 640×480] --> YOLO[S600 HBM YOLO]
-    YOLO --> PIX[球 / 小杯口 原图像素]
-    ENC[六轴编码器 + 时间戳] --> SYNC[图像时间插值]
-    PIX --> KF[去畸变 / 摆动平面先验 / 卡尔曼]
+    RGB[335L RGB 640×480] --> YOLO[外部 BPU YOLO / RGB光流]
+    YOLO --> PIX[原图球 / 小杯目标像素]
+    ENC[六轴编码器与时间戳] --> SYNC[图像时刻编码器插值]
+    PIX --> KF[去畸变 / 摆动平面 / 卡尔曼]
     SYNC --> KF
-    KF --> F[33维可读取特征 + 策略记忆]
+    KF --> EST[有限漏检动力学估计]
+    ENC --> EST
+    EST --> F[33维特征与策略记忆]
     ENC --> F
     F --> ONNX[现有视觉 ONNX / 50Hz]
-    ONNX --> XYZ[三维末端位移增量]
-    XYZ --> IK[训练同源的机器人运动学 IK]
-    IK --> RUCKIG[Ruckig / 200Hz 六轴参考]
-    RUCKIG --> IPC[本机Unix socket / Python3.10 SDK]
-    IPC --> ARM[六轴控制 / CAN7固定]
+    ONNX --> IK[末端增量 / 同源 IK]
+    IK --> REF[Ruckig / 200Hz参考]
+    REF --> IPC[30ms执行缓冲 / Unix socket]
+    IPC --> ARM[Python3.10 SDK / 六轴 / CAN7固定]
 ```
 
-球位置来自 RGB 检测和安装先验，球速度由滤波估计；没有深度输入、仿真球坐标或仿真球速度。单相机像素不能直接测得完整三维位置，所以当前明确采用起始摆动平面先验。详见 [接口与坐标](docs/接口与坐标.md)。
+只使用RGB、六轴编码器、时间、已知命令和策略记忆；无深度或仿真球真值。FLOW需真实YOLO种子；外部PRED不刷新测量。漏检预测最长0.6秒，也受不确定性限制，不能无限外推。坐标和完整特征表见 [接口与坐标](docs/接口与坐标.md)。
 
-## 本地运行
+## 板端推理
 
-推荐 Python 3.12，Windows 或 Linux。依赖中的 MuJoCo 只使用提取的机器人 XML 做 FK/Jacobian，没有球、绳、渲染或物理步进。Ruckig 固定 0.12.2，以保持原训练轨迹计算。
+在已部署的S600目录运行，`--trials`可设1～20次真实策略尝试：
 
-解压后先运行 `python scripts/verify_manifest.py` 可检查完整交付文件身份，不需要安装推理依赖。工程资源按根目录组织；请保留整个目录并使用 `run.py`，单独安装源码wheel不会包含模型、配置和样例。首次运行 `本地检查.cmd` 需要下载依赖，可能耗时数分钟。
+```bash
+cd /home/sunrise/kendama/deployments/vision_rgb_encoder_20261206
+.venv/bin/python project/board/start_vision.py --actuate --trials 5
+```
+
+慢速到初态后执行视觉策略，轮间自动回正并保持使能，CAN7固定。准备失败不计实际策略次数；视觉或控制故障可能提前结束批次。次数和退出码不代表成功次数。
+
+仅显示真实RGB、检测轨迹和ONNX输出：
+
+```bash
+.venv/bin/python project/board/start_vision.py
+```
+
+省略`--actuate`为3600秒只读预览，`--trials`不控制预览帧数。可视化默认地址为 `http://10.10.11.4:8083/`。PC可运行 `python scripts/launch_s600_vision.py --actuate --trials 5` 或双击中文CMD；SSH密码交互输入，不保存在工程。
+
+出现 `Existing controller holding after non-resumable fault` 时，旧控制器仍保持且新动作未启动。默认只读检查：
+
+```bash
+.venv/bin/python project/board/release_held_controller.py
+```
+
+确需切换时，先真实承托机械臂，再加`--release-supported`。释放会失能，并保存原故障和等待旧PID退出；它不会自动启动新电机。详细用法见 [推理脚本使用](docs/推理脚本使用.md)。
+
+## 本地检查与回放
+
+推荐Python3.12，依赖安装后运行：
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe scripts/verify_manifest.py
 .venv\Scripts\python.exe run.py check
 .venv\Scripts\python.exe run.py replay
 ```
 
-默认回放为明确标记的合成摆球像素，不代表成功接球。生成 `runs/replay/trajectory.mp4`、`inference.jsonl`、`references.json` 和 `report.json`。
-
-运行历史 RGB 像素＋编码器记录：
-
-```powershell
-.venv\Scripts\python.exe run.py replay --input examples/historical_pixels.jsonl --out runs/historical
-```
-
-该历史检测来自旧 RGB 检测器，不能作为真实 HBM 识别效果或新闭环接球的验证。记录中已移除仿真球位置/速度，只保留编码器和图像观测。原成功/失败仿真录像位于 `validation/historical/videos`，与新滤波回放分别标注。
-
-测试：
+`check`和`replay`不连接硬件。默认回放是标记为合成的摆球像素，输出 `runs/replay/trajectory.mp4`、`inference.jsonl`、`references.json` 和 `report.json`。它不证明接球成功。历史RGB记录可用 `run.py replay --input examples/historical_pixels.jsonl --out runs/historical`。MuJoCo仅用机器人XML做FK/Jacobian，无球绳物理步进；Ruckig固定0.12.2。
 
 ```powershell
 .venv\Scripts\python.exe -m pip install "pytest>=7.4,<9"
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-## 板端接入
-
-真机推理入口：PC 双击 `scripts/真机视觉推理20次.cmd`，或在板端运行 `project/board/start_vision.py --actuate --trials 20`。慢速到初态后运行视觉策略，轮间保持使能、自动回正，CAN7固定；结束回初态并保持。脚本、实时画面和记录位置见 [推理脚本使用](docs/推理脚本使用.md)。
-
-板子是 S600，使用已有 YOLO HTTP 服务 `http://127.0.0.1:8082/detections.json`。工程中包含相同 SHA 的 `models/model.hbm`；无需替换板上原模型。板端安装和启动命令见 [S600部署说明](docs/S600部署说明.md)。
-
-```bash
-python3 run.py check
-python3 run.py shadow --seconds 60
-python3 run.py shadow --seconds 60 --begin-trial
-```
-
-`shadow` 查询 can0 上 CAN1–6 的编码器，不启动电机；`--begin-trial` 在预热完成且起始姿态符合模型后运行策略，输出四个带时间偏移的参考样本，仍不发送位置命令。`robot` 为显式真机入口，六轴URDF参考通过本机IPC传给已核对SDK，CAN7独立保持。实际启动、慢速准备和停止方法见 [板端真机运行](docs/板端真机运行.md)。新链路接球仍需独立验证。
+工程资源按根目录组织，请保留整个目录；单独源码wheel不含模型、配置和样例。
 
 ## 文件入口
 
-| 目录/文件 | 内容 |
+| 路径 | 内容 |
 |---|---|
-| `configs/runtime.json` | 资源路径、时间约束、YOLO服务、滤波参数 |
-| `configs/calibration.json` | 335L 640×480 内参、畸变、相机与基座位姿 |
-| `configs/control.json` | 原50Hz动作尺度、IK、200Hz采样、速度/加速度/jerk |
-| `configs/hardware_profile.json` | 编码器符号、已核对SDK/MIT参数、CAN7参考、物理未知项 |
-| `configs/robot_kinematics.xml` | 从原仿真提取的六轴机器人运动学；不含球/绳/场景 |
-| `models` | 视觉ONNX、参数、S600 HBM及SHA身份 |
-| `src/kendama` | 纯数据接口、时间同步、滤波、策略和轨迹生成 |
-| `src/kendama/ports` | YOLO HTTP、只读CAN、单图HBM推理 |
-| `examples` | 合成、历史图像观测、真实无球检测样例 |
-| `validation` | 本次验收、视频、原模型的历史证据 |
+| `models/vision_policy.onnx` | 原33维视觉策略，50Hz末端增量输出 |
+| `models/model.hbm` | 用户量化YOLO模型，与已核对板端模型同SHA |
+| `configs/runtime_s600.json` | tracked_image、漏检估计、30ms执行缓冲 |
+| `configs/calibration.json` | 335L 640×480内参、畸变及相机/基座位姿 |
+| `configs/control_s600.json` | 六轴home、IK、速度/加速度/jerk及ARM数值配置 |
+| `configs/hardware_profile.json` | 编码器映射、SDK/MIT参数、CAN7固定参考 |
+| `src/kendama` | 时间同步、几何/KF、漏检、ONNX、参考、执行与日志 |
+| `board` | SDK IPC、启动/恢复、实拍轨迹可视化与录像 |
+| `tests`、`validation` | 自动测试和按阶段保存的独立验证证据 |
 
-## 已验证与待验证
+## 验证范围与部署依赖
 
-本地 ONNX 数值、时间/图像坐标契约、滤波异常处理和参考轨迹约束已测试；使用原仿真 120 个连续动作逐步比对，默认运动学后端的 IK 和参考 q/dq/ddq 与原仿真完全一致。详见 [本次验收](validation/本次验收.md)。
+本地62项测试通过；此前ARM33项针对测试通过，未声称ARM全套通过。漏检开环对照由34个有效周期改善为159个且无轨迹失效；两次新版闭环仿真各运行9秒，接球0/2，检测器并非S600 HBM。板端8秒只读对照触发390次新版ONNX，无采集错误。这些结果与真实接球分别记录。
 
-**YOLO＋卡尔曼是新观测链路。** 原视觉策略的名义 32/32 成功率属于旧观测链路，不能沿用到新链路。此次本地开环回放不是新闭环接球验证；S600 的整条推理时延、相机/编码器时序、摆动平面假设、真实背景误检、接球和 SDK 动态响应尚待独立验收。
+最新自动20轮任务实际执行15次（2＋8＋5）：14次轨迹失效、1次参考迟到；另只读发现后续4个执行批次共66次，全部轨迹失效，触发来源未独立核验。历史0.2.0的15＋5和其他早期批次单独保留，不混算。所有这些真机记录均未确认接球成功。见 [当前策略](docs/当前策略.md) 与 [验收历史](validation/本次验收.md)。
 
-策略每次试验需要预热和显式开始；允许独立重置后多次试验，当前模型不支持试验中重新起球。接近杯口的 `catch_lock_estimate` 是估计量，不是已接住的证明。
+仓库包含模型、标定、适配器和推理代码；**不包含外部优化BPU服务完整代码/安装环境、335L驱动、厂家SDK或板端虚拟环境**。部署需已有这些依赖及生成的`board_config.json`。原始实拍、训练/失败/成功素材和完整运行日志保存在本地outputs及桌面`ddc黑客松资料`，不重复全部上传到Git。
 
-工程记录：[docs/工程记录.md](docs/工程记录.md)。
-
-## 2026-12-06 真机运行结果
-
-板端推理与SDK发送已部署，累计20次真实尝试（15＋5）；19次轨迹失效，1次参考时间错误。完整策略执行0次，接球成功未确认。后5次已回训练初态并保持使能。此结果不能沿用历史仿真成功率。
-
-[推理入口与用法](docs/推理脚本使用.md) · [逐轮实际报告](validation/real_20_attempts_20261206.json) · [后续验收说明](validation/本次验收.md)。完整实拍、轨迹与原始日志随本地交付资料保存，不重复上传全部真机视频到Git。
+[S600部署说明](docs/S600部署说明.md) · [板端真机运行](docs/板端真机运行.md) · [更新记录](CHANGELOG.md) · [工程记录](docs/工程记录.md)

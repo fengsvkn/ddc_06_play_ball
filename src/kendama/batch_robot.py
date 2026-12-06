@@ -9,7 +9,8 @@ import numpy as np
 from .contracts import jsonable
 from .pipeline import InferencePipeline
 from .ports.live_inputs import LiveInputs
-from .robot import bridge_environment,slow_path,ipc_socket_path
+from .async_log import AsyncTextLog
+from .robot import bridge_environment,slow_path,ipc_socket_path,policy_transport_delay,policy_references
 
 def measured_ball_settled(history,now,anchor,rope_length):
     rows=[r for r in history if r.get('valid') and now-.6<=r['t']<=now]
@@ -33,11 +34,13 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
     if not actuate:raise ValueError('Batch requires explicit --actuate')
     if type(trials)!=int or not 1<=trials<=20:raise ValueError('Batch trial count must be within 1..20')
     config=json.loads(Path(board_config).read_text());out=Path(out);out.mkdir(parents=True,exist_ok=False)
+    transport_delay=policy_transport_delay(project.runtime,config)
     owner=Path(attach_control).resolve() if attach_control else out
     (out/'controller_owner.json').write_text(json.dumps({'path':str(owner),'attached':bool(attach_control)}))
     pipe=InferencePipeline(project);source=LiveInputs(project).start();bridge=None;client=None;seq=0;next_deadline=-float('inf');owner_pid=None
     stop=False;active=False;episodes=[];old_handlers={};begin=time.monotonic()
-    sdklog=(out/'sdk.log').open('w');inferlog=(out/'inference.jsonl').open('w');inputlog=(out/'inputs.jsonl').open('w')
+    sdklog=(out/'sdk.log').open('w');inferlog=AsyncTextLog(out/'inference.jsonl');inputlog=AsyncTextLog(out/'inputs.jsonl')
+    epilog=None
     episode=None;result=None;plans=0;started=None
     def signal_stop(*unused):
         nonlocal stop
@@ -50,8 +53,7 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
     def record(row):
         payload=json.dumps(jsonable(row),allow_nan=False)+'\n'
         inferlog.write(payload);inferlog.flush()
-        if episode is not None:
-            with (episode/'inference.jsonl').open('a') as f:f.write(payload)
+        if epilog is not None:epilog.write(payload)
     def collect():
         if stop:raise RuntimeError('stop_requested')
         if bridge is not None and bridge.poll() is not None:raise RuntimeError('SDK consumer exited')
@@ -140,6 +142,7 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
         if attach_control:resume()
         for index in range(1,trials+1):
             episode=out/'episodes'/f'{index:02d}';episode.mkdir(parents=True,exist_ok=False)
+            epilog=AsyncTextLog(episode/'inference.jsonl')
             result={'episode':index,'policy_started':False,'policy_plans':0,'catch_success':None,'error':None}
             started=time.monotonic();plans=0
             if index>1:resume()
@@ -167,8 +170,8 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
                     if s and s['phase'] in ['braking','needs_attention_holding','stopped']:raise RuntimeError('Consumer: '+str(s['error']))
                     row=pipe.tick(now);row.update(time=now,stage='policy',actuation=True,episode=index)
                     if 'plan' in row:
-                        refs=[{'deadline':next_tick+config['command_delay_s']+r['t_offset_s'],'q_rad':r['q_rad'],'dq_rad_s':r['dq_rad_s']} for r in row['plan']['references']]
-                        row['transport']={'send_time':time.monotonic(),'first_deadline':refs[0]['deadline'],'sequence':seq}
+                        refs=policy_references(row['plan'],next_tick,transport_delay)
+                        row['transport']={'send_time':time.monotonic(),'first_deadline':refs[0]['deadline'],'sequence':seq,'execution_buffer_s':transport_delay}
                         # Send before JSON serialization, flush and per-episode file I/O.
                         # Preserve the trained deadlines and rate, including on a late tick.
                         send(refs);plans+=1
@@ -181,6 +184,7 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
             episodes.append(result);(episode/'report.json').write_text(json.dumps(result,indent=2))
             record({'stage':'episode_finished','time':time.monotonic(),**result,'actuation':True})
             (out/'batch_progress.json').write_text(json.dumps({'requested':trials,'completed':episodes,'holding':True},indent=2))
+            epilog.close();epilog=None
         episode=None;resume();move_home();abort('trial_finished');wait_holding()
     except Exception as exc:
         error=str(exc)
@@ -193,6 +197,7 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
     finally:
         if client:client.close()
         source.close();inferlog.close();inputlog.close();sdklog.close()
+        if epilog is not None:epilog.close()
         for signum,handler in old_handlers.items():signal.signal(signum,handler)
         report={'requested_trials':trials,'completed_trials':sum(e['policy_started'] for e in episodes),'preparation_attempts':len(episodes),'policy_executed_trials':sum(e['policy_started'] for e in episodes),
                 'episodes':episodes,'error':error,'elapsed_s':time.monotonic()-begin,'actuation_started':active,

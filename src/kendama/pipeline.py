@@ -21,7 +21,7 @@ class InferencePipeline:
         self.status='requires_reset';self.reason=str(reason)
     def observe(self,packet,now):
         if self.status=='active':
-            state=self.tracker.filter.state(now)
+            state=self.tracker.state(now,self.encoders.current(now))
             if state is None or not state['valid']:self.abort('ball_track_stale')
         if self.status in ['requires_reset','finished']:return False
         age=now-packet['frame_time']
@@ -31,12 +31,12 @@ class InferencePipeline:
         if frame_encoders is None:self.reason='waiting_for_encoder_bracket';return False
         accepted=self.tracker.observe(packet,frame_encoders)
         if self.status!='active':
-            state=self.tracker.filter.state(now)
+            state=self.tracker.state(now,self.encoders.current(now))
             self.status='ready' if state is not None and state['valid'] else 'warming_up'
         if accepted:self.reason=None
         return accepted
     def start_trial(self,now):
-        state=self.tracker.filter.state(now);e=self.encoders.current(now)
+        e=self.encoders.current(now);state=self.tracker.state(now,e)
         if self.status!='ready' or state is None or not state['valid'] or e is None:
             raise RuntimeError('Warmup requires fresh ball tracking and timestamped encoders')
         home=np.asarray(self.project.control['home_rad'])
@@ -46,7 +46,7 @@ class InferencePipeline:
         self.last_tick=None;self.status='active';self.reason=None
     def tick(self,now):
         if self.status!='active':return {'status':self.status,'reason':self.reason,'actuation':False,'references':[]}
-        e=self.encoders.current(now);state=self.tracker.filter.state(now)
+        e=self.encoders.current(now);state=self.tracker.state(now,e)
         if e is None:self.abort('encoder_state_stale')
         elif state is None or not state['valid']:self.abort('ball_track_stale')
         elif self.last_tick is not None and abs((now-self.last_tick)-.02)>.008:self.abort('policy_tick_timing_gap')
@@ -62,5 +62,8 @@ class InferencePipeline:
         self.last_tick=now
         return {'status':self.status,'action':action,'policy':info,'plan':plan,'tracking':self.tracker.diagnostic,
                 'ball_estimate_m':state['position'],'ball_velocity_estimate_m_s':state['velocity'],
+                'estimate_source':state.get('estimate_source','image_kalman'),
+                'prediction_confidence':state.get('prediction_confidence'),
+                'position_sigma_m':state.get('position_sigma_m'),
                 'forecast':self.tracker.filter.landing(now,self.actor.initial_cup[2]+self.project.control['catch_plane_offset_m'],info['estimated_slack_flight']),
                 'frame_age_s':state['age_s'],'encoder_age_s':now-e.t,'actuation':False}

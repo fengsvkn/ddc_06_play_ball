@@ -1,0 +1,124 @@
+{
+  "version": "0.2.2",
+  "date_asia_shanghai": "2026-12-06",
+  "pass": true,
+  "actuation": false,
+  "local_tests": {
+    "passed": 62,
+    "failed": 0,
+    "command": "python -X utf8 -m pytest -q",
+    "output": "62 passed in 0.74s",
+    "hardware_access": false
+  },
+  "arm_tests": {
+    "previous_targeted_passed": 33,
+    "full_suite_pass_claimed": false
+  },
+  "independent_zip_extraction": true,
+  "dependency_source": "Installed Python plus separately installed local Ruckig dependency",
+  "resources_source": "Extracted ZIP only",
+  "hardware_or_network_access_during_checks": false,
+  "checks": [
+    {
+      "command": [
+        "scripts/verify_manifest.py"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "verified_files": 133,
+        "pass": true,
+        "failures": [],
+        "actuation": false
+      },
+      "stderr": ""
+    },
+    {
+      "command": [
+        "run.py",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "models_verified": true,
+        "onnx_inputs": 33,
+        "onnx_outputs": [
+          "action",
+          "next_phase",
+          "next_aim"
+        ],
+        "home_cup_training_world_m": [
+          0.37394614936213233,
+          0.0,
+          0.806306212675004
+        ],
+        "home_orientation_error": 1.5700924586837752e-16,
+        "references_hz": 200,
+        "policy_hz": 50,
+        "can7": {
+          "urdf_angle_deg": -6.677,
+          "recorded_motor_angle_rad": 0.033443331718444824,
+          "source": "user-confirmed reference; this probe does not redefine zero"
+        },
+        "mode": "shadow",
+        "actuation": false,
+        "hbm_runtime_needed_only_for_detect_image": true
+      },
+      "stderr": ""
+    },
+    {
+      "command": [
+        "run.py",
+        "replay",
+        "--no-video",
+        "--out",
+        "runs/release_replay"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "input": "synthetic_swing.jsonl",
+        "started": true,
+        "status_counts": {
+          "warming_up": 3,
+          "ready": 3,
+          "active": 145
+        },
+        "last_status": "active",
+        "timings_ms": {
+          "p50": 0.444800010882318,
+          "p95": 0.7046499958960339
+        },
+        "references": 580,
+        "catch_success": null,
+        "actuation": false,
+        "validation_scope": "Open-loop recorded/synthetic measurement replay, not a new closed-loop simulation or real catch test",
+        "peak_reference_velocity_rad_s": [
+          0.576,
+          1.3749749275902994,
+          1.65599869717223,
+          1.4188545492218774,
+          0.576,
+          4.851529149635353e-05
+        ],
+        "peak_reference_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.03395276275588552
+        ],
+        "peak_reference_sample_step_rad": [
+          0.0028800000000000076,
+          0.006873213610645523,
+          0.00827831748438812,
+          0.007090071154361111,
+          0.0028800000000000076,
+          2.425764574817676e-07
+        ]
+      },
+      "stderr": ""
+    }
+  ],
+  "final_manifest_change": "Adds only this evidence file; tested source and resources unchanged",
+  "real_catch_success": null
+}

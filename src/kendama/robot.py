@@ -26,6 +26,18 @@ def bridge_environment(config):
                STARTOUCH_RAW_MIT_PASSTHROUGH='1',STARTOUCH_RAW_MIT_CAN_HZ='200',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
     return env
 
+def policy_transport_delay(runtime,config):
+    """Fixed execution buffer, keeping each 20 ms policy block unchanged."""
+    delay=float(runtime.get('policy_transport_delay_s',config['command_delay_s']))
+    if not np.isfinite(delay) or not 0<=delay<=.1:
+        raise ValueError('Invalid policy transport delay')
+    return delay
+
+def policy_references(plan,tick,delay):
+    return [{'deadline':tick+delay+r['t_offset_s'],
+             'q_rad':r['q_rad'],'dq_rad_s':r['dq_rad_s']}
+            for r in plan['references']]
+
 def slow_path(origin,target,control):
     inp=InputParameter(6);inp.current_position=list(origin);inp.current_velocity=[0.]*6;inp.current_acceleration=[0.]*6
     inp.target_position=list(target);inp.target_velocity=[0.]*6;inp.target_acceleration=[0.]*6
@@ -132,10 +144,7 @@ def robot(project,board_config,out,actuate=False,prepare=False,prepare_only=Fals
             now,processed,errors=collect();result=pipe.tick(now);result.update(time=now,stage='policy',actuation=actuate)
             record(result)
             if 'plan' in result:
-                refs=[]
-                for ref in result['plan']['references']:
-                    refs.append({'deadline':next_tick+config['command_delay_s']+ref['t_offset_s'],
-                                 'q_rad':ref['q_rad'],'dq_rad_s':ref['dq_rad_s']})
+                refs=policy_references(result['plan'],next_tick,policy_transport_delay(project.runtime,config))
                 send(refs);plans+=1
             next_tick+=.02
         if pipe.status=='requires_reset':raise RuntimeError(pipe.reason)

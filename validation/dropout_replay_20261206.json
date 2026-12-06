@@ -1,0 +1,85 @@
+{
+  "pass": true,
+  "scope": "Identical historical RGB pixel/encoder replay with two injected 0.35/0.45s gaps; open loop, excludes HBM and real catch",
+  "truth_input": false,
+  "catch_success": null,
+  "actuation": false,
+  "results": {
+    "False": {
+      "status_counts": {
+        "warming_up": 5,
+        "ready": 1,
+        "active": 34,
+        "requires_reset": 125
+      },
+      "last_reason": "ball_track_stale",
+      "references": 136,
+      "source_counts": {
+        "CA": 35
+      },
+      "p95_work_ms": 0.8029199991142371,
+      "peak_velocity_rad_s": [
+        0.0,
+        1.047920879787269,
+        0.30107980712382665,
+        0.7119682177224909,
+        0.0,
+        0.0
+      ],
+      "peak_acceleration_rad_s2": [
+        0.0,
+        9.189014031683676,
+        5.56898883568399,
+        12.91377205212233,
+        0.0,
+        0.0
+      ],
+      "peak_reference_step_rad": [
+        0.0,
+        0.005240265961947821,
+        0.0015053990356193037,
+        0.0035558649808382636,
+        0.0,
+        0.0
+      ]
+    },
+    "True": {
+      "status_counts": {
+        "warming_up": 5,
+        "ready": 1,
+        "active": 159
+      },
+      "last_reason": null,
+      "references": 636,
+      "source_counts": {
+        "short_forecast": 122,
+        "dynamics_prediction": 38
+      },
+      "p95_work_ms": 2.1543799986829972,
+      "peak_velocity_rad_s": [
+        0.576,
+        1.220286257286297,
+        0.6578249564572463,
+        1.3159158055484033,
+        0.5759245965791575,
+        4.851443383837346e-05
+      ],
+      "peak_acceleration_rad_s2": [
+        4.594507015841838,
+        9.189014031683676,
+        11.486267539604595,
+        13.783521047525515,
+        4.594507015841838,
+        0.03395276275588552
+      ],
+      "peak_reference_step_rad": [
+        0.0028800001562175603,
+        0.006101056530033455,
+        0.00328752521939224,
+        0.006577012711196817,
+        0.0028796230854241794,
+        2.4257216919186727e-07
+      ]
+    }
+  }
+}

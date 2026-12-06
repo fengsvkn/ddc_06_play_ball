@@ -52,6 +52,8 @@ def main():
         result={'status':status,'preview_reason':reason,'control_time':now,'source_frame_id':row.get('tracking',{}).get('frame_id'),
                 'encoder':encoder,'action':row.get('action') if fresh_policy else None,'tracking':row.get('tracking',{}),
                 'ball_kf_pixel':point,'frame_age_s':row.get('frame_age_s'),'onnx_calls':calls,'loops':loops,
+                'estimate_source':row.get('estimate_source'),
+                'prediction_confidence':row.get('prediction_confidence'),'position_sigma_m':row.get('position_sigma_m'),
                 'actuation':bridge.get('phase')!='stopped' and bridge.get('actuation',False),'read_only':False,'trial':str(trial),
                 'episode':row.get('episode'),'batch_completed':len(progress.get('completed',[])),
                 'batch_requested':progress.get('requested'),

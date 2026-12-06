@@ -1,2 +1,2 @@
-"""RGB/encoder inference: no SDK, hidden ball state or motor actuation."""
-__version__ = '0.1.0'
+"""RGB/encoder kendama inference and explicit S600 deployment entry points."""
+__version__ = '0.2.2'

@@ -1,0 +1,225 @@
+{
+  "date_asia_shanghai": "2026-12-06",
+  "version": "0.2.1",
+  "vision_observation_mode": "tracked_image",
+  "vision_source": {
+    "live_bpu.py": {
+      "bytes": 11049,
+      "sha256": "bd7def7f96b63ef6cad68c4a517cd1d61c93ab72c1b1ec2b47cbfe720e4e07a8"
+    },
+    "kalman_tracker.py": {
+      "bytes": 4553,
+      "sha256": "8db6c263dc1bff863c4a6fc4121e1d94711dafb299fc9f94c899f344f7aabc88"
+    },
+    "ball_motion.py": {
+      "bytes": 10553,
+      "sha256": "c35de69019b8273572573e0f19d32fc1ca1331aa5cfa40d642b94381e5ad9990"
+    },
+    "ball_flow.py": {
+      "bytes": 5226,
+      "sha256": "33da1911c64661927ffbbdf38a1c37322a1d6702d566cbd7657b9cb70c1edbc3"
+    },
+    "README_推理调用与交接.md": {
+      "bytes": 6822,
+      "sha256": "e01d2a9794dc567ebc68d3b62ddb0e27a98aaf446f153bf8e5842c0c5463c3e9"
+    }
+  },
+  "onnx_sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64",
+  "new_rl_weights": false,
+  "onnx_input_size": 33,
+  "local_tests": {
+    "passed": 44
+  },
+  "arm_targeted_tests": {
+    "passed": 14
+  },
+  "same_frame_read_only_probe": {
+    "actuation": false,
+    "onnx_calls": 592,
+    "counts": {
+      "unique_frames": 596,
+      "new_accepted": 595,
+      "raw_accepted": 588,
+      "ball_detected": 589,
+      "ball_flow": 7
+    },
+    "new_source_counts": {
+      "yolo": 588,
+      "optical_flow": 7,
+      "raw": 0
+    },
+    "http_latency_ms": {
+      "p50": 8.967362504336052,
+      "p95": 9.90894374990603,
+      "max": 49.52679999405518
+    },
+    "errors": [],
+    "source": {
+      "counts": {
+        "encoder_samples": 1182,
+        "unique_frames": 0,
+        "acquisition_errors": 0,
+        "unbracketed_dropped": 0,
+        "encoder_rejected_samples": 0
+      },
+      "encoder_source": {
+        "source": "dm_state_kernel_timestamp",
+        "state_packets": 28843,
+        "refresh_batches": 5,
+        "ignored_frames": 0,
+        "age_ms": [
+          0.4510027793003246,
+          2.44918889075052,
+          2.0314795401645824,
+          1.9282442954136059,
+          1.4473540213657543,
+          1.0298830893589184
+        ],
+        "states": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "device_dq_rad_s": [
+          -0.0024420024420024333,
+          0.0024420024420024333,
+          0.0024420024420024333,
+          0.0073260073260073,
+          0.0073260073260073,
+          -0.0073260073260073
+        ],
+        "position_resolution_rad": [
+          0.00038147554741741054,
+          0.00038147554741741054,
+          0.00038147554741741054,
+          0.00038147554741741054,
+          0.00038147554741741054,
+          0.00038147554741741054
+        ],
+        "error": null
+      }
+    },
+    "elapsed_s": 12.00359405000927
+  },
+  "real_trial": {
+    "trial": {
+      "requested_trials": 1,
+      "completed_trials": 1,
+      "preparation_attempts": 1,
+      "policy_executed_trials": 1,
+      "episodes": [
+        {
+          "episode": 1,
+          "policy_started": true,
+          "policy_plans": 44,
+          "catch_success": null,
+          "error": "ball_track_stale",
+          "policy_duration_s": 0.8800762000028044,
+          "elapsed_s": 2.406876724999165
+        }
+      ],
+      "error": null,
+      "elapsed_s": 7.227316525008064,
+      "actuation_started": true,
+      "consumer_pid": 3534000,
+      "controller_owner": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_r5_retry_20261206/control",
+      "attached_existing_controller": true,
+      "catch_success": null,
+      "ending": "brake and hold; supported release required",
+      "source_diagnostic": {
+        "counts": {
+          "encoder_samples": 714,
+          "unique_frames": 318,
+          "acquisition_errors": 0,
+          "unbracketed_dropped": 0,
+          "encoder_rejected_samples": 0
+        },
+        "encoder_source": {
+          "source": "dm_state_kernel_timestamp",
+          "state_packets": 17356,
+          "refresh_batches": 4,
+          "ignored_frames": 0,
+          "age_ms": [
+            7.479694846551865,
+            6.957319739740342,
+            6.792334083002061,
+            5.957153800409287,
+            8.95598268834874,
+            8.53636598912999
+          ],
+          "states": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "device_dq_rad_s": [
+            0.0024420024420024333,
+            0.0024420024420024333,
+            0.0024420024420024333,
+            0.0219780219780219,
+            0.0073260073260073,
+            -0.0073260073260073
+          ],
+          "position_resolution_rad": [
+            0.00038147554741741054,
+            0.00038147554741741054,
+            0.00038147554741741054,
+            0.00038147554741741054,
+            0.00038147554741741054,
+            0.00038147554741741054
+          ],
+          "error": null
+        }
+      }
+    },
+    "policy_tracking_reasons": {
+      "updated": 38,
+      "no_associated_ball": 6,
+      "none": 1
+    },
+    "policy_sources": {
+      "yolo": 32,
+      "optical_flow": 6,
+      "none": 7
+    },
+    "all_input_ball_sources": {
+      "yolo_accepted": 130,
+      "optical_flow_accepted": 40,
+      "yolo_not_accepted": 67,
+      "optical_flow_not_accepted": 20
+    },
+    "fully_completed_policy_episodes": 0,
+    "catch_success": null,
+    "recording": {
+      "frames": 153,
+      "errors": 0,
+      "elapsed_s": 7.650663975000498,
+      "video_fps": 20,
+      "same_published_frame_sets": 107,
+      "scope": "Native optimized BPU YOLO/FLOW/PRED overlay; raw/overlay/JSON independently sampled, IDs retained; not exposure-synchronized",
+      "actuation": false
+    },
+    "new_rl_weights": false,
+    "model_sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64"
+  },
+  "current_sdk_owner_pid": 3534000,
+  "current_sdk_state": "enabled, home reference held; CAN7 fixed",
+  "live_pages": {
+    "rgb_policy": "http://10.10.11.4:8083/",
+    "optimized_vision": "http://10.10.11.4:8082/infer"
+  },
+  "current_preview": "Real RGB+encoder ONNX inference; does not send new arm references",
+  "not_validated": [
+    "catch success",
+    "new vision chain closed-loop success rate",
+    "exposure synchronization",
+    "full physical dynamics equivalence"
+  ],
+  "artifacts": "优化视觉推理_20261206/vision_run_optimized_image01_20261206"
+}

@@ -1,0 +1,67 @@
+{
+  "actuation": false,
+  "frames": 262,
+  "errors": 0,
+  "injected_missing_frames": 29,
+  "onnx_calls": 390,
+  "status_counts": {
+    "old_warming_up": 10,
+    "new_warming_up": 10,
+    "old_active": 96,
+    "new_active": 390,
+    "old_requires_reset": 294
+  },
+  "dynamics_prediction_ticks": 385,
+  "max_prediction_age_s": 0.5491522999946028,
+  "p95_both_pipeline_work_ms": 11.319896244094704,
+  "source_diagnostic": {
+    "counts": {
+      "encoder_samples": 787,
+      "unique_frames": 264,
+      "acquisition_errors": 0,
+      "unbracketed_dropped": 1,
+      "encoder_rejected_samples": 0
+    },
+    "encoder_source": {
+      "source": "dm_state_kernel_timestamp",
+      "state_packets": 19261,
+      "refresh_batches": 6,
+      "ignored_frames": 0,
+      "age_ms": [
+        8.871935933711939,
+        8.775376409175806,
+        7.875584691646509,
+        7.457160085323267,
+        7.45620641100686,
+        6.871365636470728
+      ],
+      "states": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "device_dq_rad_s": [
+        -0.0024420024420024333,
+        -0.0024420024420024333,
+        0.0024420024420024333,
+        -0.0073260073260073,
+        0.0073260073260073,
+        -0.0073260073260073
+      ],
+      "position_resolution_rad": [
+        0.00038147554741741054,
+        0.00038147554741741054,
+        0.00038147554741741054,
+        0.00038147554741741054,
+        0.00038147554741741054,
+        0.00038147554741741054
+      ],
+      "error": null
+    }
+  },
+  "catch_success": null,
+  "pass": true
+}

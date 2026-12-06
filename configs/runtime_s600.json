@@ -11,9 +11,12 @@
   "socketcan_interface": "can0",
   "clock": "same_host_monotonic_s",
   "http_timeout_s": 0.5,
+  "image_observation_mode": "tracked_image",
+  "frame_poll_interval_s": 0.016666666666666666,
   "encoder_max_span_s": 0.025,
   "encoder_max_age_s": 0.06,
   "max_frame_age_s": 0.2,
+  "policy_transport_delay_s": 0.03,
   "pixel_sigma_px": 2.0,
   "plane_sigma_m": 0.01,
   "kalman_jerk_density": 4000.0,
@@ -22,5 +25,12 @@
   "trial_start_home_tolerance_rad": 0.035,
   "cup_reprojection_diagnostic_px": 20.0,
   "kinematics_backend": "mujoco_kinematics_only",
-  "kinematics_xml": "configs/robot_kinematics.xml"
+  "kinematics_xml": "configs/robot_kinematics.xml",
+  "dropout_prediction": {
+    "enabled": true,
+    "max_prediction_age_s": 0.6,
+    "max_position_sigma_m": 0.2,
+    "recovery_blend_s": 0.12,
+    "reacquire_distance_m": 0.12
+  }
 }

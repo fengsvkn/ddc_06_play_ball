@@ -1,0 +1,1132 @@
+{
+  "schema_version": 1,
+  "version": "0.2.2",
+  "date_asia_shanghai": "2026-12-06",
+  "release_scope": "Organize and publish existing strategy; no motor commands, release or SDK restart during this task",
+  "onnx_retrained_for_this_release": false,
+  "models": {
+    "vision_policy.onnx": {
+      "bytes": 17596,
+      "sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64"
+    },
+    "model.hbm": {
+      "bytes": 5714048,
+      "sha256": "509615e14e640ab54b4b5dd3b1b48e3de57d69e39a07961ac3eba8a5b39c4dae"
+    }
+  },
+  "board_config_sha256": "aee33d221fcda25847d5c49b0aafd7ad2b6c86d8d255236700d779c29ed32e8e",
+  "validation_files": {
+    "dropout_replay_20261206.json": {
+      "bytes": 2080,
+      "sha256": "ac3c8103d6c18bd2bfe8f38ab39b0354cca43afaafba1f271d80653884190483"
+    },
+    "dropout_closed_loop_20261206.json": {
+      "bytes": 2095,
+      "sha256": "0a073089800bc33c17cadc66de14fa047f7b7a0288493fc8df7719c717502b50"
+    },
+    "dropout_board_shadow_20261206.json": {
+      "bytes": 1557,
+      "sha256": "cdadb2642ab66c660d6a5bf4e3b8fd2b91f4f1d5f36c900fcad97e082cec0f02"
+    }
+  },
+  "tests": {
+    "local_latest_recorded_passed": 62,
+    "local_release_rerun": {
+      "passed": 62,
+      "failed": 0,
+      "command": "python -X utf8 -m pytest -q",
+      "output": "62 passed in 0.74s",
+      "hardware_access": false
+    },
+    "arm_targeted_passed": 33,
+    "arm_evidence": "arm_targeted_33_20261206.txt",
+    "arm_full_suite_pass_claimed": false,
+    "arm_scope": "Previously run targeted recovery, launcher, async log, execution buffer, SDK transport, continuous control and dropout tests; historical Windows continuous golden excluded"
+  },
+  "latest_automatic_20_task": {
+    "actual_policy_attempts": 15,
+    "requested_task_trials": 20,
+    "preparation_failures_count_as_trials": false,
+    "episode_error_counts": {
+      "ball_track_stale": 14,
+      "Consumer: Reference deadline invalid: late; sequence=5202; index=0; deadline=81622.898657850; now=81622.910293125; previous=81622.893657850": 1
+    },
+    "catch_success": null,
+    "batches": [
+      {
+        "batch": "vision_run_dropout20_20261206",
+        "source_identity": {
+          "bytes": 2332,
+          "sha256": "e2f1377f10ea9b877f72c1b8fa5215bf3f73cecb82b7c394983f44a32ebc32d0"
+        },
+        "report": {
+          "requested_trials": 20,
+          "completed_trials": 2,
+          "preparation_attempts": 2,
+          "policy_executed_trials": 2,
+          "episodes": [
+            {
+              "episode": 1,
+              "policy_started": true,
+              "policy_plans": 100,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.000079050005297,
+              "elapsed_s": 3.8306751750060357
+            },
+            {
+              "episode": 2,
+              "policy_started": true,
+              "policy_plans": 53,
+              "catch_success": null,
+              "error": "Consumer: Reference deadline invalid: late; sequence=5202; index=0; deadline=81622.898657850; now=81622.910293125; previous=81622.893657850",
+              "elapsed_s": 3.345696724994923,
+              "interrupted": true
+            }
+          ],
+          "error": "Consumer: Reference deadline invalid: late; sequence=5202; index=0; deadline=81622.898657850; now=81622.910293125; previous=81622.893657850",
+          "elapsed_s": 10.207612225000048,
+          "actuation_started": true,
+          "consumer_pid": 3534000,
+          "controller_owner": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_r5_retry_20261206/control",
+          "attached_existing_controller": true,
+          "catch_success": null,
+          "ending": "brake and hold; supported release required",
+          "source_diagnostic": {
+            "counts": {
+              "encoder_samples": 1007,
+              "unique_frames": 456,
+              "acquisition_errors": 0,
+              "unbracketed_dropped": 1,
+              "encoder_rejected_samples": 0
+            },
+            "encoder_source": {
+              "source": "dm_state_kernel_timestamp",
+              "state_packets": 24547,
+              "refresh_batches": 8,
+              "ignored_frames": 0,
+              "age_ms": [
+                2.1058401907794178,
+                1.629956706892699,
+                1.2101015890948474,
+                1.0985216940753162,
+                0.6290755118243396,
+                0.20826671971008182
+              ],
+              "states": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "device_dq_rad_s": [
+                -0.0024420024420024333,
+                0.632478632478632,
+                0.0952380952380949,
+                -0.0366300366300365,
+                0.0073260073260073,
+                -0.0073260073260073
+              ],
+              "position_resolution_rad": [
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054
+              ],
+              "error": null
+            }
+          }
+        }
+      },
+      {
+        "batch": "vision_run_dropout18buffer_20261206",
+        "source_identity": {
+          "bytes": 3774,
+          "sha256": "4658f1b6d5dcbadcf18f86240da4b0e283e285488629628fab63aedfe40d4057"
+        },
+        "report": {
+          "requested_trials": 18,
+          "completed_trials": 8,
+          "preparation_attempts": 9,
+          "policy_executed_trials": 8,
+          "episodes": [
+            {
+              "episode": 1,
+              "policy_started": true,
+              "policy_plans": 110,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.2000932749942876,
+              "elapsed_s": 9.04230082500726
+            },
+            {
+              "episode": 2,
+              "policy_started": true,
+              "policy_plans": 103,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.060088275000453,
+              "elapsed_s": 5.148012524994556
+            },
+            {
+              "episode": 3,
+              "policy_started": true,
+              "policy_plans": 112,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.2400870749988826,
+              "elapsed_s": 4.671983899999759
+            },
+            {
+              "episode": 4,
+              "policy_started": true,
+              "policy_plans": 103,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.0602385249949293,
+              "elapsed_s": 4.811645474997931
+            },
+            {
+              "episode": 5,
+              "policy_started": true,
+              "policy_plans": 104,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.0800841500022216,
+              "elapsed_s": 4.486130149991368
+            },
+            {
+              "episode": 6,
+              "policy_started": true,
+              "policy_plans": 103,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.060089250007877,
+              "elapsed_s": 4.478407349990448
+            },
+            {
+              "episode": 7,
+              "policy_started": true,
+              "policy_plans": 108,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.1601211500092177,
+              "elapsed_s": 4.608030899995356
+            },
+            {
+              "episode": 8,
+              "policy_started": true,
+              "policy_plans": 103,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.0600859749974916,
+              "elapsed_s": 4.789003249999951
+            },
+            {
+              "episode": 9,
+              "policy_started": false,
+              "policy_plans": 0,
+              "catch_success": null,
+              "error": "ball_start_not_settled",
+              "elapsed_s": 14.32297792499594,
+              "interrupted": true
+            }
+          ],
+          "error": "ball_start_not_settled",
+          "elapsed_s": 61.83697170000232,
+          "actuation_started": true,
+          "consumer_pid": 207887,
+          "controller_owner": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_dropout18buffer_20261206/control",
+          "attached_existing_controller": false,
+          "catch_success": null,
+          "ending": "brake and hold; supported release required",
+          "source_diagnostic": {
+            "counts": {
+              "encoder_samples": 6105,
+              "unique_frames": 2900,
+              "acquisition_errors": 0,
+              "unbracketed_dropped": 0,
+              "encoder_rejected_samples": 0
+            },
+            "encoder_source": {
+              "source": "dm_state_kernel_timestamp",
+              "state_packets": 142713,
+              "refresh_batches": 348,
+              "ignored_frames": 30,
+              "age_ms": [
+                1.2627911055460572,
+                0.7256340468302369,
+                0.26310200337320566,
+                3.262407728470862,
+                3.1591724837198853,
+                2.260811277665198
+              ],
+              "states": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "device_dq_rad_s": [
+                -0.0024420024420024333,
+                0.0073260073260073,
+                0.0024420024420024333,
+                0.0219780219780219,
+                0.0073260073260073,
+                -0.0073260073260073
+              ],
+              "position_resolution_rad": [
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054
+              ],
+              "error": null
+            }
+          }
+        }
+      },
+      {
+        "batch": "vision_run_dropout10buffer_20261206",
+        "source_identity": {
+          "bytes": 3087,
+          "sha256": "f889cab372a7f92cd07920fb1d0947cfad49dba62ff39144ebdfc94b2e1288a4"
+        },
+        "report": {
+          "requested_trials": 10,
+          "completed_trials": 5,
+          "preparation_attempts": 6,
+          "policy_executed_trials": 5,
+          "episodes": [
+            {
+              "episode": 1,
+              "policy_started": true,
+              "policy_plans": 111,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 2.2200827749911696,
+              "elapsed_s": 3.7774799250037177
+            },
+            {
+              "episode": 2,
+              "policy_started": true,
+              "policy_plans": 88,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 1.7600711999984924,
+              "elapsed_s": 4.476614425002481
+            },
+            {
+              "episode": 3,
+              "policy_started": true,
+              "policy_plans": 94,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 1.8803928499983158,
+              "elapsed_s": 4.59943892499723
+            },
+            {
+              "episode": 4,
+              "policy_started": true,
+              "policy_plans": 30,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 0.6000805499934359,
+              "elapsed_s": 3.7181218000041554
+            },
+            {
+              "episode": 5,
+              "policy_started": true,
+              "policy_plans": 98,
+              "catch_success": null,
+              "error": "ball_track_stale",
+              "policy_duration_s": 1.9600804749934468,
+              "elapsed_s": 13.630707125004847
+            },
+            {
+              "episode": 6,
+              "policy_started": false,
+              "policy_plans": 0,
+              "catch_success": null,
+              "error": "Consumer: reference_producer_stale",
+              "elapsed_s": 1.6812927249993663,
+              "interrupted": true
+            }
+          ],
+          "error": "Consumer: reference_producer_stale",
+          "elapsed_s": 34.91429230000358,
+          "actuation_started": true,
+          "consumer_pid": 207887,
+          "controller_owner": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_dropout18buffer_20261206/control",
+          "attached_existing_controller": true,
+          "catch_success": null,
+          "ending": "brake and hold; supported release required",
+          "source_diagnostic": {
+            "counts": {
+              "encoder_samples": 3448,
+              "unique_frames": 1603,
+              "acquisition_errors": 0,
+              "unbracketed_dropped": 0,
+              "encoder_rejected_samples": 0
+            },
+            "encoder_source": {
+              "source": "dm_state_kernel_timestamp",
+              "state_packets": 83927,
+              "refresh_batches": 22,
+              "ignored_frames": 0,
+              "age_ms": [
+                0.6878260028315708,
+                0.25914939760696143,
+                2.7396562945796177,
+                2.6318910968257114,
+                2.3190859210444614,
+                2.2132280719233677
+              ],
+              "states": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "device_dq_rad_s": [
+                -0.0024420024420024333,
+                0.0024420024420024333,
+                0.0024420024420024333,
+                0.0073260073260073,
+                0.0073260073260073,
+                -0.0073260073260073
+              ],
+              "position_resolution_rad": [
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054,
+                0.00038147554741741054
+              ],
+              "error": null
+            }
+          }
+        }
+      }
+    ]
+  },
+  "later_board_records": {
+    "actual_policy_attempts": 66,
+    "trigger_source": "Not independently verified; read-only discovery during publication",
+    "not_added_to_previous_20_task": true,
+    "episode_error_counts": {
+      "ball_track_stale": 66
+    },
+    "catch_success": null,
+    "launches": [
+      {
+        "launch": "20261206_145509_281234",
+        "phase": "finished_holding",
+        "requested": 20,
+        "executed": 20,
+        "error": null,
+        "run": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_20261206_145509_281234",
+        "episodes": [
+          {
+            "episode": 1,
+            "policy_started": true,
+            "policy_plans": 102,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0400813500018558,
+            "elapsed_s": 8.861880775002646
+          },
+          {
+            "episode": 2,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1400838250119705,
+            "elapsed_s": 4.637113674994907
+          },
+          {
+            "episode": 3,
+            "policy_started": true,
+            "policy_plans": 109,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1800885750126326,
+            "elapsed_s": 4.950260775003699
+          },
+          {
+            "episode": 4,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1407532000011997,
+            "elapsed_s": 4.8584773000038695
+          },
+          {
+            "episode": 5,
+            "policy_started": true,
+            "policy_plans": 105,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1003146250004647,
+            "elapsed_s": 4.833834549994208
+          },
+          {
+            "episode": 6,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.080087125010323,
+            "elapsed_s": 4.8340827750071185
+          },
+          {
+            "episode": 7,
+            "policy_started": true,
+            "policy_plans": 103,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0600938749994384,
+            "elapsed_s": 4.497852849992341
+          },
+          {
+            "episode": 8,
+            "policy_started": true,
+            "policy_plans": 106,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1203339749918086,
+            "elapsed_s": 4.55520489999617
+          },
+          {
+            "episode": 9,
+            "policy_started": true,
+            "policy_plans": 100,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0000911249953788,
+            "elapsed_s": 4.774782299995422
+          },
+          {
+            "episode": 10,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.160090774996206,
+            "elapsed_s": 4.743195350005408
+          },
+          {
+            "episode": 11,
+            "policy_started": true,
+            "policy_plans": 105,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1000822000059998,
+            "elapsed_s": 4.802175150005496
+          },
+          {
+            "episode": 12,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.160770924994722,
+            "elapsed_s": 4.962684624988469
+          },
+          {
+            "episode": 13,
+            "policy_started": true,
+            "policy_plans": 105,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1000954750052188,
+            "elapsed_s": 4.840002099997946
+          },
+          {
+            "episode": 14,
+            "policy_started": true,
+            "policy_plans": 103,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0600885000021663,
+            "elapsed_s": 4.847033850004664
+          },
+          {
+            "episode": 15,
+            "policy_started": true,
+            "policy_plans": 106,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1200902749988018,
+            "elapsed_s": 4.540505099997972
+          },
+          {
+            "episode": 16,
+            "policy_started": true,
+            "policy_plans": 109,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.180099449993577,
+            "elapsed_s": 4.930674599992926
+          },
+          {
+            "episode": 17,
+            "policy_started": true,
+            "policy_plans": 105,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.100087225000607,
+            "elapsed_s": 4.812240450002719
+          },
+          {
+            "episode": 18,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0802994999976363,
+            "elapsed_s": 4.853978600003757
+          },
+          {
+            "episode": 19,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.160080375004327,
+            "elapsed_s": 4.592411100005847
+          },
+          {
+            "episode": 20,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0801134500070475,
+            "elapsed_s": 4.80867297500663
+          }
+        ]
+      },
+      {
+        "launch": "20261206_145658_691663",
+        "phase": "holding_fault",
+        "requested": 20,
+        "executed": 6,
+        "error": "Consumer: consumer_schedule_gap",
+        "run": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_20261206_145658_691663",
+        "episodes": [
+          {
+            "episode": 1,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1400832749932306,
+            "elapsed_s": 3.6951014500082238
+          },
+          {
+            "episode": 2,
+            "policy_started": true,
+            "policy_plans": 110,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.2001060749898897,
+            "elapsed_s": 4.961549974992522
+          },
+          {
+            "episode": 3,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0800789750064723,
+            "elapsed_s": 4.801015050004935
+          },
+          {
+            "episode": 4,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.160077624997939,
+            "elapsed_s": 4.569152525000391
+          },
+          {
+            "episode": 5,
+            "policy_started": true,
+            "policy_plans": 102,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.040085700005875,
+            "elapsed_s": 4.7442413000098895
+          },
+          {
+            "episode": 6,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.080074124998646,
+            "elapsed_s": 4.576304999995045
+          },
+          {
+            "episode": 7,
+            "policy_started": false,
+            "policy_plans": 0,
+            "catch_success": null,
+            "error": "Consumer: consumer_schedule_gap",
+            "elapsed_s": 0.058869249987765215,
+            "interrupted": true
+          }
+        ]
+      },
+      {
+        "launch": "20261206_145751_765787",
+        "phase": "failed",
+        "requested": 20,
+        "executed": null,
+        "error": "Existing controller holding after non-resumable fault: consumer_schedule_gap; PID=472598. Support the arm first (release disables motors), then run: /home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/.venv/bin/python /home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/project/board/release_held_controller.py --release-supported. After the arm is stable and hands are clear, rerun start_vision.py.",
+        "run": null,
+        "episodes": null
+      },
+      {
+        "launch": "20261206_145811_820079",
+        "phase": "finished_holding",
+        "requested": 20,
+        "executed": 20,
+        "error": null,
+        "run": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_20261206_145811_820079",
+        "episodes": [
+          {
+            "episode": 1,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.160089049997623,
+            "elapsed_s": 9.217504100000951
+          },
+          {
+            "episode": 2,
+            "policy_started": true,
+            "policy_plans": 105,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1000922250095755,
+            "elapsed_s": 4.855570200001239
+          },
+          {
+            "episode": 3,
+            "policy_started": true,
+            "policy_plans": 103,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.06007982500887,
+            "elapsed_s": 4.865195624995977
+          },
+          {
+            "episode": 4,
+            "policy_started": true,
+            "policy_plans": 101,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0200824000057764,
+            "elapsed_s": 4.7539949499914655
+          },
+          {
+            "episode": 5,
+            "policy_started": true,
+            "policy_plans": 109,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1800875999906566,
+            "elapsed_s": 4.7193490249919705
+          },
+          {
+            "episode": 6,
+            "policy_started": true,
+            "policy_plans": 106,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1200811000016984,
+            "elapsed_s": 4.825166700000409
+          },
+          {
+            "episode": 7,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0800862250034697,
+            "elapsed_s": 4.848222974993405
+          },
+          {
+            "episode": 8,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1600994750042446,
+            "elapsed_s": 4.6930384500010405
+          },
+          {
+            "episode": 9,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0800842749886215,
+            "elapsed_s": 4.829329150001286
+          },
+          {
+            "episode": 10,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.160086849995423,
+            "elapsed_s": 4.590049749996979
+          },
+          {
+            "episode": 11,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1600917500036303,
+            "elapsed_s": 4.909353325012489
+          },
+          {
+            "episode": 12,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1601085499860346,
+            "elapsed_s": 4.890232274992741
+          },
+          {
+            "episode": 13,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0801184750016546,
+            "elapsed_s": 5.245513075002236
+          },
+          {
+            "episode": 14,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.160077349995845,
+            "elapsed_s": 5.25306787500449
+          },
+          {
+            "episode": 15,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1400839749985607,
+            "elapsed_s": 5.119219650005107
+          },
+          {
+            "episode": 16,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1402390750008635,
+            "elapsed_s": 4.902495200003614
+          },
+          {
+            "episode": 17,
+            "policy_started": true,
+            "policy_plans": 109,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1800837999908254,
+            "elapsed_s": 5.263643375001266
+          },
+          {
+            "episode": 18,
+            "policy_started": true,
+            "policy_plans": 103,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.060100849994342,
+            "elapsed_s": 4.976590449994546
+          },
+          {
+            "episode": 19,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0800884750060504,
+            "elapsed_s": 4.859044000011636
+          },
+          {
+            "episode": 20,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1605467750050593,
+            "elapsed_s": 4.7988060749921715
+          }
+        ]
+      },
+      {
+        "launch": "20261206_150806_363971",
+        "phase": "finished_holding",
+        "requested": 20,
+        "executed": 20,
+        "error": null,
+        "run": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_20261206_150806_363971",
+        "episodes": [
+          {
+            "episode": 1,
+            "policy_started": true,
+            "policy_plans": 104,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.080081224994501,
+            "elapsed_s": 3.680213374987943
+          },
+          {
+            "episode": 2,
+            "policy_started": true,
+            "policy_plans": 111,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.220071949996054,
+            "elapsed_s": 4.647567424995941
+          },
+          {
+            "episode": 3,
+            "policy_started": true,
+            "policy_plans": 106,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.120076275008614,
+            "elapsed_s": 4.869871750008315
+          },
+          {
+            "episode": 4,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.140083374993992,
+            "elapsed_s": 4.907564349996392
+          },
+          {
+            "episode": 5,
+            "policy_started": true,
+            "policy_plans": 112,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.240082774995244,
+            "elapsed_s": 4.970202349999454
+          },
+          {
+            "episode": 6,
+            "policy_started": true,
+            "policy_plans": 109,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.180079725003452,
+            "elapsed_s": 4.879105750005692
+          },
+          {
+            "episode": 7,
+            "policy_started": true,
+            "policy_plans": 103,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0600733250030316,
+            "elapsed_s": 4.7812379249953665
+          },
+          {
+            "episode": 8,
+            "policy_started": true,
+            "policy_plans": 111,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.2200746750022518,
+            "elapsed_s": 4.633056850012508
+          },
+          {
+            "episode": 9,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.140077449992532,
+            "elapsed_s": 5.986360675000469
+          },
+          {
+            "episode": 10,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1400754999922356,
+            "elapsed_s": 4.960540125000989
+          },
+          {
+            "episode": 11,
+            "policy_started": true,
+            "policy_plans": 105,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.100078625007882,
+            "elapsed_s": 4.934331850003218
+          },
+          {
+            "episode": 12,
+            "policy_started": true,
+            "policy_plans": 105,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1000817749882117,
+            "elapsed_s": 4.863610375003191
+          },
+          {
+            "episode": 13,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1400755750073586,
+            "elapsed_s": 4.9206000749982195
+          },
+          {
+            "episode": 14,
+            "policy_started": true,
+            "policy_plans": 112,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.240079249997507,
+            "elapsed_s": 5.555824750001193
+          },
+          {
+            "episode": 15,
+            "policy_started": true,
+            "policy_plans": 108,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.1600712749932427,
+            "elapsed_s": 4.862679049998405
+          },
+          {
+            "episode": 16,
+            "policy_started": true,
+            "policy_plans": 107,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.14007347500592,
+            "elapsed_s": 4.902756800001953
+          },
+          {
+            "episode": 17,
+            "policy_started": true,
+            "policy_plans": 106,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.120072824996896,
+            "elapsed_s": 4.860986250001588
+          },
+          {
+            "episode": 18,
+            "policy_started": true,
+            "policy_plans": 102,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.0400875250052195,
+            "elapsed_s": 4.802286625010311
+          },
+          {
+            "episode": 19,
+            "policy_started": true,
+            "policy_plans": 106,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.120081350003602,
+            "elapsed_s": 4.646000900000217
+          },
+          {
+            "episode": 20,
+            "policy_started": true,
+            "policy_plans": 103,
+            "catch_success": null,
+            "error": "ball_track_stale",
+            "policy_duration_s": 2.06008132500574,
+            "elapsed_s": 4.826706949999789
+          }
+        ]
+      }
+    ]
+  },
+  "controller_recovery_records": [
+    {
+      "record": "20261206_145452_756571.json",
+      "pid": 207887,
+      "phase": "released",
+      "prior_fault": "Reference deadline invalid: late"
+    },
+    {
+      "record": "20261206_145804_676418.json",
+      "pid": 472598,
+      "phase": "released",
+      "prior_fault": "consumer_schedule_gap"
+    }
+  ],
+  "support_confirmation_scope": "Recorded operator_confirmed_support flag does not independently establish physical support; release not performed by this publishing task",
+  "read_only_owner_snapshot": {
+    "owner_status_path": "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/evidence/vision_run_20261206_145811_820079/control/consumer/status.json",
+    "status": {
+      "pid": 533209,
+      "actuation": true,
+      "phase": "needs_attention_holding",
+      "error": "trial_finished",
+      "time": 83543.547952575,
+      "config_sha256": "aee33d221fcda25847d5c49b0aafd7ad2b6c86d8d255236700d779c29ed32e8e",
+      "last_sequence": 9288,
+      "q": [
+        0.0,
+        0.85,
+        -1.55,
+        0.7,
+        0.0,
+        0.0
+      ],
+      "can7": "fixed",
+      "capabilities": [
+        "resume_from_hold",
+        "producer_reconnect"
+      ]
+    },
+    "scope": "Snapshot at read time; later user operations may change status"
+  },
+  "real_catch_success": null,
+  "new_estimator_simulation_catch_success": "0/2; each 9s, rendered RGB learned detector, not S600 HBM",
+  "historical_evidence": "Earlier 0.2.0 15+5 and additional runs retain separate identity; do not combine counts or reuse old simulation success rates",
+  "full_materials_location": "Local outputs and Desktop/ddc黑客松资料; large real videos and complete logs not newly added to Git"
+}

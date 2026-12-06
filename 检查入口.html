@@ -5,10 +5,10 @@
 body{background:#101924;color:#e4edf5;font:16px/1.6 system-ui,sans-serif;max-width:1120px;margin:auto;padding:32px}a{color:#75ccff}h1{font-size:30px}h2{font-size:21px}section{background:#192838;padding:20px;border-radius:12px;margin:18px 0}video{width:100%;background:#050a10;border-radius:8px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chain{font-size:18px;color:#9df1cd}code{background:#23354b;padding:3px 6px}p{margin:8px 0}@media(max-width:750px){.cols{grid-template-columns:1fr}}
 </style>
 <h1>剑玉 S600 · 本地视觉推理工程</h1>
-<p>2026-12-06 · RGB 640×480＋六轴编码器 · 小杯朝上 · CAN7保持</p>
-<section><p class="chain">YOLO关键点 → 去畸变与时间同步 → 卡尔曼轨迹 → 33维ONNX → IK → Ruckig参考</p>
+<p>0.2.2 · 2026-12-06 · RGB 640×480＋六轴编码器 · 小杯朝上 · CAN7保持</p>
+<section><p class="chain">YOLO/FLOW → 去畸变与时间同步 → 卡尔曼/有限漏检估计 → 33维ONNX → IK → Ruckig/30ms缓冲</p>
 <p>S600独立部署目录已建立；当前验收结果见<a href="docs/板端部署记录.md">板端部署记录</a>。默认运行输出轨迹与日志，显式真机入口见<a href="docs/板端真机运行.md">真机运行说明</a>；新视觉链路接球仍需独立验收。</p>
-<p><a href="README.md">工程README</a> · <a href="docs/接口与坐标.md">接口与坐标</a> · <a href="docs/S600部署说明.md">S600接入</a> · <a href="validation/本次验收.md">本次验收</a></p>
+<p><a href="docs/当前策略.md">当前策略</a> · <a href="validation/current_strategy_20261206.json">当前验证记录</a> · <a href="README.md">工程README</a> · <a href="docs/接口与坐标.md">接口与坐标</a> · <a href="docs/S600部署说明.md">S600接入</a> · <a href="validation/本次验收.md">本次验收</a></p>
 <p>双击 <a href="本地检查.cmd">本地检查.cmd</a>，或 <code>python run.py check</code> / <code>python run.py replay</code>。</p></section>
 <div class="cols"><section><h2>新链路：历史像素＋编码器回放</h2><video controls preload="metadata" src="validation/historical_pixels_replay/trajectory.mp4"></video>
 <p>旧RGB检测器的真实仿真图像观测，经新KF和策略生成参考；这是开环回放，不是新闭环成功录像。</p><a href="validation/historical_pixels_replay/report.json">回放报告</a></section>

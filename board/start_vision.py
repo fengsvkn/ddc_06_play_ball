@@ -20,7 +20,10 @@ def controller_owner(deploy,identity):
         s.get('config_sha256')!=identity or 'producer_reconnect' not in s.get('capabilities',[])):
         raise RuntimeError('Controller is busy or cannot reconnect; existing owner left running')
     if s.get('error') not in RESUMABLE:
-        raise RuntimeError('Existing controller holding after non-resumable fault: '+str(s.get('error')))
+        raise RuntimeError('Existing controller holding after non-resumable fault: '+str(s.get('error'))+
+            f'; PID={s["pid"]}. Support the arm first (release disables motors), then run: '
+            f'{deploy}/.venv/bin/python {deploy}/project/board/release_held_controller.py --release-supported. '
+            'After the arm is stable and hands are clear, rerun start_vision.py.')
     return path.parent.parent
 
 def stop_publishers(deploy,publish):

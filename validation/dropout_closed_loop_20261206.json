@@ -1,0 +1,71 @@
+{
+  "scope": "Closed-loop rendered RGB learned detector + measured encoder + deployment KF/bridge + original ONNX; NOT S600 HBM or real motors",
+  "truth_input": false,
+  "actuation": false,
+  "results": [
+    {
+      "enabled": false,
+      "seed": 121000,
+      "steps": 35,
+      "status": "requires_reset",
+      "reason": "ball_track_stale",
+      "status_counts": {
+        "active": 35,
+        "requires_reset": 1
+      },
+      "catch_success_in_simulation": false,
+      "termination_reason": "running",
+      "p95_tick_ms": 1.4939249958842993,
+      "position_error_p95_m": 0.16379894045668694,
+      "dropout_position_error_p95_m": 0.19616690857702423
+    },
+    {
+      "enabled": false,
+      "seed": 121001,
+      "steps": 35,
+      "status": "requires_reset",
+      "reason": "ball_track_stale",
+      "status_counts": {
+        "active": 35,
+        "requires_reset": 1
+      },
+      "catch_success_in_simulation": false,
+      "termination_reason": "running",
+      "p95_tick_ms": 1.15377499605529,
+      "position_error_p95_m": 0.21375501210454498,
+      "dropout_position_error_p95_m": 0.27863390258436577
+    },
+    {
+      "enabled": true,
+      "seed": 121000,
+      "steps": 450,
+      "status": "active",
+      "reason": null,
+      "status_counts": {
+        "active": 450
+      },
+      "catch_success_in_simulation": false,
+      "termination_reason": "timeout",
+      "p95_tick_ms": 1.4138999962597152,
+      "position_error_p95_m": 0.07251929262053698,
+      "dropout_position_error_p95_m": 0.07862227051647926
+    },
+    {
+      "enabled": true,
+      "seed": 121001,
+      "steps": 450,
+      "status": "active",
+      "reason": null,
+      "status_counts": {
+        "active": 450
+      },
+      "catch_success_in_simulation": false,
+      "termination_reason": "timeout",
+      "p95_tick_ms": 1.6563450022658797,
+      "position_error_p95_m": 0.08305085932034793,
+      "dropout_position_error_p95_m": 0.08248645421462276
+    }
+  ],
+  "real_catch_success": null,
+  "validation_pass": true
+}

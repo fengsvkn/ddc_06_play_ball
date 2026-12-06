@@ -43,12 +43,23 @@ class EncoderBuffer:
         if not 0<=t-last.t<=self.max_gap:return None
         return last
 
-def packet_from_service(report):
+def packet_from_service(report,observation_mode='raw'):
     if report.get('backend')!='S600 BPU / hbm_runtime':raise ValueError('Unexpected YOLO backend')
     if report.get('error'):raise ValueError('YOLO service: '+str(report['error']))
     # The board service can publish held/predicted 2D tracks in detections.
     # Only a detector measurement may update the 3D filter's measurement time.
-    if 'raw_detections' in report:
+    if observation_mode=='tracked_image':
+        detections=[]
+        for original in report['detections']:
+            row=dict(original);state=row.get('track_state')
+            if state=='detected' and row.get('measurement_valid') is True and row.get('measurement_point_xy') is not None:
+                row['image_source']='yolo';detections.append(row)
+            elif state=='flow' and row.get('class_id')==0 and row.get('measurement_valid') is False:
+                row['image_source']='optical_flow';detections.append(row)
+            # Pure predictions never update the metric filter or its seen time.
+        measurement_source='optimized_yolo_and_current_image_flow'
+    elif observation_mode!='raw':raise ValueError('Unknown image observation mode')
+    elif 'raw_detections' in report:
         detections=[dict(row) for row in report['raw_detections']]
         measurement_source='raw_detections'
     else:
@@ -77,8 +88,24 @@ def validate_packet(packet):
         if type(cid) is not int or cid not in (0,1) or row['label']!=['ball','cup_target'][cid]:
             raise ValueError('Class mapping mismatch')
         vector(row['bbox_xyxy'],4,'box');vector(row['point_xy'],2,'keypoint')
-        for k in ['confidence','point_confidence']:
-            if not np.isfinite(row[k]) or not 0<=row[k]<=1:raise ValueError('Invalid confidence')
+        if row.get('image_source')=='optical_flow':
+            if (row.get('track_state')!='flow' or row.get('measurement_valid') is not False or
+                row.get('observation_source') not in ('flow','optical_flow') or
+                row.get('confidence') is not None or row.get('point_confidence') is not None):
+                raise ValueError('Invalid flow provenance')
+            q=row['flow_quality'];age=q['age_ms'];prediction_age=row['prediction_age_ms']
+            if (type(q['points']) is not int or q['points']<4 or not np.isfinite(q['fb_error_px']) or
+                not 0<=q['fb_error_px']<=1.5 or not np.isfinite(q['inlier_ratio']) or
+                not .6<=q['inlier_ratio']<=1 or not np.isfinite(age) or not 0<=age<=100 or
+                not np.isfinite(prediction_age) or not 0<=prediction_age<=100 or abs(age-prediction_age)>.1):
+                raise ValueError('Invalid or expired flow quality')
+        else:
+            for k in ['confidence','point_confidence']:
+                if not np.isfinite(row[k]) or not 0<=row[k]<=1:raise ValueError('Invalid confidence')
+        if row.get('image_source') in ('yolo','optical_flow') and row['class_id']==0:
+            if type(row.get('track_id')) is not int or row['track_id']<1:raise ValueError('Missing optimized ball track id')
+            variance=vector(row['position_variance_xy'],2,'image position variance')
+            if np.any(variance<=0):raise ValueError('Positive image variance required')
         box=row['bbox_xyxy']
         if box[2]<box[0] or box[3]<box[1]:raise ValueError('Inverted box')
 

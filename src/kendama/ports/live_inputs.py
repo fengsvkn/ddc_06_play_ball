@@ -32,7 +32,7 @@ class LiveInputs:
         finally:
             if self.reader:self.reader.close()
     def _frames(self):
-        r=self.project.runtime;source=HTTPYolo(r['yolo_url'],r['http_timeout_s']);last=None
+        r=self.project.runtime;source=HTTPYolo(r['yolo_url'],r['http_timeout_s'],r.get('image_observation_mode','raw'));last=None
         while not self.stop.is_set():
             begin=time.monotonic()
             try:
@@ -41,7 +41,7 @@ class LiveInputs:
                     with self.lock:self.packets.append(packet);self.counts['unique_frames']+=1
                     last=packet['frame_id']
             except (ValueError,RuntimeError,OSError) as error:self._error(error)
-            self.stop.wait(max(0,.005-(time.monotonic()-begin)))
+            self.stop.wait(max(0,r.get('frame_poll_interval_s',.005)-(time.monotonic()-begin)))
     def drain(self,pipe,now):
         with self.lock:
             samples=list(self.encoders);self.encoders.clear()

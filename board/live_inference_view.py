@@ -41,7 +41,7 @@ def main():
                 result=pipe.tick(now)
                 if 'action' in result:onnx_calls+=1
                 result['tracking']=pipe.tracker.diagnostic
-                state=pipe.tracker.filter.state(now)
+                state=pipe.tracker.state(now,e)
                 result['ball_kf_pixel']=None
                 if state is not None and state['valid']:
                     result['ball_kf_pixel']=pipe.tracker.geometry.project(state['position'])

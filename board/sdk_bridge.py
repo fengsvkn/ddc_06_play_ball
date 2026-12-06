@@ -3,6 +3,9 @@ from pathlib import Path
 from collections import deque
 import argparse,json,math,os,signal,socket,struct,threading,time,hashlib
 import numpy as np
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from kendama.async_log import AsyncTextLog
 
 def bounded_vector(x,lo,hi):
     x=np.asarray(x,float)
@@ -160,7 +163,7 @@ def main():
                 with guard:incoming.append({'abort':str(exc)})
             finally:closed.set()
         thread=threading.Thread(target=receive,daemon=True);thread.start();next_tick=time.monotonic();brake=None
-        with (out/'commands.jsonl').open('w') as log:
+        with AsyncTextLog(out/'commands.jsonl') as log:
             while True:
                 now=time.monotonic()
                 if closed.is_set() and phase=='needs_attention_holding' and (args.actuate or args.persistent):
@@ -206,7 +209,10 @@ def main():
                 bounded_vector(current,np.array(c['joint_limits'])[:,0],np.array(c['joint_limits'])[:,1])
                 if args.actuate:
                     feedback.check();hold7.tick();arm.set_joint_raw(current.tolist(),velocity.tolist())
-                log.write(json.dumps({'t':now,'q':current.tolist(),'dq':velocity.tolist(),'actuation':args.actuate,'phase':phase})+'\n')
+                if log.error is not None:fault=fault or 'command_log_writer_failed'
+                else:
+                    try:log.write(json.dumps({'t':now,'q':current.tolist(),'dq':velocity.tolist(),'actuation':args.actuate,'phase':phase})+'\n')
+                    except RuntimeError:fault=fault or 'command_log_writer_failed'
                 if not args.actuate and not args.persistent and closed.is_set() and (not queue.items or fault):break
                 if stop.is_set() and phase=='needs_attention_holding':
                     # A signal brakes but does not automatically drop an elevated arm.
