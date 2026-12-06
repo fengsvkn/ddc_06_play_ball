@@ -1,0 +1,266 @@
+{
+  "actual_policy_attempts": 20,
+  "fully_completed_policy_episodes": 0,
+  "catch_success": null,
+  "sources": [
+    {
+      "source": "real_batch20_03",
+      "frames": 1787,
+      "fps": 20.0,
+      "episodes": 15,
+      "error": "Consumer: Reference deadline invalid",
+      "kf_projection_outside_image_not_drawn": 16
+    },
+    {
+      "source": "vision_run_r5_retry_20261206",
+      "frames": 953,
+      "fps": 20.0,
+      "episodes": 5,
+      "error": null,
+      "kf_projection_outside_image_not_drawn": 2
+    }
+  ],
+  "episodes": [
+    {
+      "episode": 1,
+      "policy_started": true,
+      "policy_plans": 89,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 1.7801039750047494,
+      "elapsed_s": 8.581310150009813,
+      "cumulative_episode": 1,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 2,
+      "policy_started": true,
+      "policy_plans": 81,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 1.6200913500069873,
+      "elapsed_s": 4.461479625009815,
+      "cumulative_episode": 2,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 3,
+      "policy_started": true,
+      "policy_plans": 40,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.8001215999975102,
+      "elapsed_s": 3.467897949987673,
+      "cumulative_episode": 3,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 4,
+      "policy_started": true,
+      "policy_plans": 24,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.480097100007697,
+      "elapsed_s": 2.695660074998159,
+      "cumulative_episode": 4,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 5,
+      "policy_started": true,
+      "policy_plans": 36,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.7200878000003286,
+      "elapsed_s": 2.722008750002715,
+      "cumulative_episode": 5,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 6,
+      "policy_started": true,
+      "policy_plans": 22,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.44009062499389984,
+      "elapsed_s": 2.924490549994516,
+      "cumulative_episode": 6,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 7,
+      "policy_started": true,
+      "policy_plans": 49,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.980087125004502,
+      "elapsed_s": 3.074021199994604,
+      "cumulative_episode": 7,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 8,
+      "policy_started": true,
+      "policy_plans": 44,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.8800912249862449,
+      "elapsed_s": 3.192172449998907,
+      "cumulative_episode": 8,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 9,
+      "policy_started": true,
+      "policy_plans": 64,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 1.280522450004355,
+      "elapsed_s": 3.1880611249944195,
+      "cumulative_episode": 9,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 10,
+      "policy_started": true,
+      "policy_plans": 44,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.8800859250040958,
+      "elapsed_s": 6.164038800008711,
+      "cumulative_episode": 10,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 11,
+      "policy_started": true,
+      "policy_plans": 24,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.48009104999073315,
+      "elapsed_s": 2.3758199750009226,
+      "cumulative_episode": 11,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 12,
+      "policy_started": true,
+      "policy_plans": 43,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.8601363499910804,
+      "elapsed_s": 2.7837583250075113,
+      "cumulative_episode": 12,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 13,
+      "policy_started": true,
+      "policy_plans": 65,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 1.3000862500048243,
+      "elapsed_s": 3.2992563000007067,
+      "cumulative_episode": 13,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 14,
+      "policy_started": true,
+      "policy_plans": 31,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.620081350003602,
+      "elapsed_s": 4.4566674750094535,
+      "cumulative_episode": 14,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 15,
+      "policy_started": true,
+      "policy_plans": 69,
+      "catch_success": null,
+      "error": "Consumer: Reference deadline invalid",
+      "elapsed_s": 3.102018899997347,
+      "interrupted": true,
+      "cumulative_episode": 15,
+      "source": "real_batch20_03"
+    },
+    {
+      "episode": 1,
+      "policy_started": true,
+      "policy_plans": 26,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.5200964249961544,
+      "elapsed_s": 7.360688700005994,
+      "cumulative_episode": 16,
+      "source": "vision_run_r5_retry_20261206"
+    },
+    {
+      "episode": 2,
+      "policy_started": true,
+      "policy_plans": 82,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 1.6400874749961076,
+      "elapsed_s": 3.445464849995915,
+      "cumulative_episode": 17,
+      "source": "vision_run_r5_retry_20261206"
+    },
+    {
+      "episode": 3,
+      "policy_started": true,
+      "policy_plans": 27,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.5401289750006981,
+      "elapsed_s": 2.7253669000056107,
+      "cumulative_episode": 18,
+      "source": "vision_run_r5_retry_20261206"
+    },
+    {
+      "episode": 4,
+      "policy_started": true,
+      "policy_plans": 34,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 0.680114250004408,
+      "elapsed_s": 2.4199362750077853,
+      "cumulative_episode": 19,
+      "source": "vision_run_r5_retry_20261206"
+    },
+    {
+      "episode": 5,
+      "policy_started": true,
+      "policy_plans": 82,
+      "catch_success": null,
+      "error": "ball_track_stale",
+      "policy_duration_s": 1.6400859999994282,
+      "elapsed_s": 3.8942084750015056,
+      "cumulative_episode": 20,
+      "source": "vision_run_r5_retry_20261206"
+    }
+  ],
+  "exposure_synchronized": false,
+  "scope": "Actual RGB video, accepted YOLO observations and logged policy KF; 15+5 attempts, one controller switch",
+  "control_state_at_delivery": "needs_attention_holding; trial_finished",
+  "controller_pid_at_delivery": 3534000,
+  "home_urdf_rad": [
+    0,
+    0.85,
+    -1.55,
+    0.7,
+    0,
+    0
+  ],
+  "can7_fixed_encoder_rad": 0.033443331718444824,
+  "separate_control_sessions": 2,
+  "real_hardware_actuation": true,
+  "detailed_evidence": "outputs/s600_视觉策略部署_20261206/连续20轮测试",
+  "video": "可视化/20次真机画面与视觉轨迹.mp4",
+  "video_frames": 2740,
+  "video_fps": 20,
+  "video_duration_s": 137,
+  "onnx_sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64"
+}

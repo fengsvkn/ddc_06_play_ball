@@ -1,0 +1,15 @@
+{
+  "previous_incremental_archive_sha256": "e9d3a5c9d51f3dcae5be5c4cdba05b3ea7151b8ed7de29fac5cb2354debc9095",
+  "before": {
+    "src/kendama/ports/live_inputs.py": "f2a14481b2ca8386aeded8ecb4d688ca5172c1d86375ce20526ca260c8d8c77b",
+    "src/kendama/robot.py": "bf4bb0e231a4ae043e4667de579ae8501de03a81ff4eb13ebf8ac751334b0ac1"
+  },
+  "after": {
+    "src/kendama/ports/live_inputs.py": "9e814464ab4e344ba8fedb053e6fcd405bc620a01bc764d12f71e39c02a2ef03",
+    "src/kendama/robot.py": "1e1aa8101981ecab7279bab73bdc6f36016ce8b5a58b712a197e82c20248f25e",
+    "src/kendama/ports/feedback_can.py": "c909ef4a941c3d7a0b88f7aefbaa7f3933b1286dd7b823a7b9659ac893053621"
+  },
+  "new_module": "feedback_can.py",
+  "old_rid80_reader_retained": true,
+  "sampling_and_policy_timeouts_unchanged": true
+}

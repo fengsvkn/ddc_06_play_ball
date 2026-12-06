@@ -7,7 +7,7 @@ body{background:#101924;color:#e4edf5;font:16px/1.6 system-ui,sans-serif;max-wid
 <h1>剑玉 S600 · 本地视觉推理工程</h1>
 <p>2026-12-06 · RGB 640×480＋六轴编码器 · 小杯朝上 · CAN7保持</p>
 <section><p class="chain">YOLO关键点 → 去畸变与时间同步 → 卡尔曼轨迹 → 33维ONNX → IK → Ruckig参考</p>
-<p>本地版输出轨迹与日志。此次没有部署板子或启动真实电机；新视觉链路接球能力尚待独立闭环验收。</p>
+<p>S600独立部署目录已建立；当前验收结果见<a href="docs/板端部署记录.md">板端部署记录</a>。默认运行输出轨迹与日志，显式真机入口见<a href="docs/板端真机运行.md">真机运行说明</a>；新视觉链路接球仍需独立验收。</p>
 <p><a href="README.md">工程README</a> · <a href="docs/接口与坐标.md">接口与坐标</a> · <a href="docs/S600部署说明.md">S600接入</a> · <a href="validation/本次验收.md">本次验收</a></p>
 <p>双击 <a href="本地检查.cmd">本地检查.cmd</a>，或 <code>python run.py check</code> / <code>python run.py replay</code>。</p></section>
 <div class="cols"><section><h2>新链路：历史像素＋编码器回放</h2><video controls preload="metadata" src="validation/historical_pixels_replay/trajectory.mp4"></video>

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "project": "kendama-s600-inference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "date_asia_shanghai": "2026-12-06",
   "exclusions": [
     ".git",
     ".pytest_cache",
     ".venv",
     "__pycache__",
-    "manifest.json",
-    "runs"
+    "runs",
+    "manifest.json"
   ],
   "files": {
     ".gitattributes": {
@@ -20,9 +20,37 @@
       "bytes": 53,
       "sha256": "d4a8ed68c29544ccbc0d7f02547f26ed56d7539db760d918c0eede9edcd630eb"
     },
-    "README.md": {
-      "bytes": 5399,
-      "sha256": "a49d69fddde9098a50af288dbc0edf0647d1d9f28f01f8b83dc518f1374b9e2c"
+    "board/live_inference_view.py": {
+      "bytes": 4315,
+      "sha256": "f15d81adcac475283d33007c996b80b83e0b4c8bb207aa3b40ddc7f07a66be4f"
+    },
+    "board/record_preview.py": {
+      "bytes": 2972,
+      "sha256": "896d83683679dbc707fdd3cebf4e95d6da398c32733aa4555c8983c9a3588700"
+    },
+    "board/sdk_bridge.py": {
+      "bytes": 15134,
+      "sha256": "2d65df46e3b13771246a333d118fd5d16e938702481ad7ef3d60e6c8551446e6"
+    },
+    "board/start_vision.py": {
+      "bytes": 7189,
+      "sha256": "5348179dc106d7770f293f9b9279a239501202e48de3706de2e541d3c15f50b4"
+    },
+    "board/trial_view.py": {
+      "bytes": 3797,
+      "sha256": "8653fb063cccfea40df4e74c5f437da581e0628d7fdbb3d48588cd44618dffe0"
+    },
+    "board/verify_transport.py": {
+      "bytes": 3939,
+      "sha256": "e96449eed700a98be90df2d90289d2d2ad659235d8a2f532001a10f71d7ce650"
+    },
+    "board/vision_dashboard.html": {
+      "bytes": 8669,
+      "sha256": "1e34ede335cb794e0c2459eb6546106ed2fc2a681ba4e766f302abd00e0af5ce"
+    },
+    "board/vision_dashboard.py": {
+      "bytes": 2772,
+      "sha256": "c103a84b0a974e4dea45ef7ce4cc0ceb1647307f238e34c70afadda82c4b1f2f"
     },
     "configs/calibration.json": {
       "bytes": 2754,
@@ -31,6 +59,10 @@
     "configs/control.json": {
       "bytes": 1748,
       "sha256": "4c1fb1da174328c0e3bda8f9ceee92bab1660eada5160a4300c6a7515b57bd90"
+    },
+    "configs/control_s600.json": {
+      "bytes": 1940,
+      "sha256": "b148d26e55050c30047571268662ca7de15e60fe9fd117f1dae397b0691b5f2e"
     },
     "configs/hardware_profile.json": {
       "bytes": 5524,
@@ -48,17 +80,33 @@
       "bytes": 901,
       "sha256": "2c312dede0bf15f7640bc6401c5259d36d02b0cb0ccdb86daeac25d37a136ffb"
     },
+    "configs/runtime_s600.json": {
+      "bytes": 906,
+      "sha256": "172fd1b7483469e0222ad6a1fb340d13c6777b32609671d8f4216f05d78b1889"
+    },
     "docs/S600部署说明.md": {
-      "bytes": 3285,
-      "sha256": "48dc383a352bb739cacc88f64c4934eb3cad7712648a600a7bbbc55f2cd7f4a9"
+      "bytes": 3189,
+      "sha256": "2e1e122351d5a32ff412a77db9d826424df1c250654792f4c72ba53597b39757"
     },
     "docs/工程记录.md": {
-      "bytes": 3097,
-      "sha256": "db75942e10f6667e9f56f223f83dba6d066060386b5e299f195a9de5617a193f"
+      "bytes": 8878,
+      "sha256": "9b4fc87443d95629c6664ced57cb8c879d9c410214da16477c141cef04f13d92"
     },
     "docs/接口与坐标.md": {
       "bytes": 6095,
       "sha256": "2f7c66a0a6e693bf1575d5474f81c51e326caf56659cc6769d8e77426570b82a"
+    },
+    "docs/推理脚本使用.md": {
+      "bytes": 4168,
+      "sha256": "a71c0404f72afcdb96f465d03077aac62e0ac910f4906e2a9077ed63446f0ef2"
+    },
+    "docs/板端真机运行.md": {
+      "bytes": 4265,
+      "sha256": "c9605bf0245260cf49e960aff148a317b780be6a3414b276f4a99fef18e47f55"
+    },
+    "docs/板端部署记录.md": {
+      "bytes": 10629,
+      "sha256": "925661eb597844add450a06a483ed9b46fea48fcb4e83a88456f40ca27aadafc"
     },
     "docs/策略来源与验证范围.md": {
       "bytes": 3328,
@@ -113,8 +161,12 @@
       "sha256": "ce7d3dd8e99d0ccc058fde95c885d61169aae460cb8ee8934ed5d24a6e412b19"
     },
     "pyproject.toml": {
-      "bytes": 559,
-      "sha256": "05083fa7f9e2c2d7b651db2c69ff689e2537d3a3c7a48ff39e3548cb31936755"
+      "bytes": 571,
+      "sha256": "76348b7feeffbc3a3e74a8e8f6e005636670cc4e172e77ac0afe0aad702b6ac2"
+    },
+    "README.md": {
+      "bytes": 6590,
+      "sha256": "34ef961b836e8104c27555ea30e857531c82cc8e50609f595f9d2f4e0acb0b5f"
     },
     "requirements.txt": {
       "bytes": 96,
@@ -128,6 +180,10 @@
       "bytes": 252,
       "sha256": "f35bd1c12e9e6a072acee25677adc99203880d9a4aaa27cfc938821b73484f31"
     },
+    "scripts/launch_s600_vision.py": {
+      "bytes": 2919,
+      "sha256": "567be080d45d5f5344cb405a645c0eb202ba3136b80700571ed46ceb97a69a2f"
+    },
     "scripts/make_examples.py": {
       "bytes": 3593,
       "sha256": "0cea53a04baefc5241baebf3e1e35fa0c00c2bc6b57c678d759d522eff0aa632"
@@ -136,21 +192,33 @@
       "bytes": 1075,
       "sha256": "06dd713c7cf175178454583ab81f756d541e20b83292b791ba461c2690f67c37"
     },
+    "scripts/只读视觉推理.cmd": {
+      "bytes": 107,
+      "sha256": "156b9c71c234773864f3777fa2623886f12b21b1169b05059e107b16c57ca6dd"
+    },
+    "scripts/真机视觉推理20次.cmd": {
+      "bytes": 129,
+      "sha256": "0f2e4044802dc75c03ee2ff2b4ed5a0ebb03060d10b0ad35252b8c8394a6bf4a"
+    },
     "src/kendama/__init__.py": {
       "bytes": 97,
       "sha256": "921be862ba3ae043cc674e9fe5309e3973e4667464f5c2b5f964d5c9f77add91"
     },
+    "src/kendama/batch_robot.py": {
+      "bytes": 13239,
+      "sha256": "01e3e48856c09560dada5bb68a0a566c4ee5abcd82a9fddf49cc731026fbef98"
+    },
     "src/kendama/cli.py": {
-      "bytes": 7597,
-      "sha256": "2356fe102dd569dfaf75bb57599d93a19288b273b7a070af0d4640b9116526c5"
+      "bytes": 10132,
+      "sha256": "7a45723730abb2080fa63e23086a47d004154771faf7b28990b359a7cea7ffc3"
     },
     "src/kendama/config.py": {
       "bytes": 1878,
       "sha256": "2d3fae750ef95bd0d886e7aa2018559e097f201fa0829cb14ff436f9e4e80c4a"
     },
     "src/kendama/contracts.py": {
-      "bytes": 3660,
-      "sha256": "cf515fb58436a5b05cc8606a776c0eee6d0884e059393078dba0e302b7cc4383"
+      "bytes": 4515,
+      "sha256": "4d313e35141921c48d3fe415101cd6d95ed00416e6f833ab80366ca7b3dae83f"
     },
     "src/kendama/kalman.py": {
       "bytes": 3394,
@@ -165,8 +233,8 @@
       "sha256": "4e14d4c537f13f609b733215c9759c2506021ea44146573ef770d61470e568a0"
     },
     "src/kendama/planner.py": {
-      "bytes": 3907,
-      "sha256": "bac8a5b4be9b6331bc4683cc64aa841286b0e8bb0c6b27aeb9789a6abd22ff4c"
+      "bytes": 4582,
+      "sha256": "355ea9b5d65287b7ab9f7164fe11d7f4c6a626eeedb9c5ca1048a94be041f583"
     },
     "src/kendama/policy.py": {
       "bytes": 3627,
@@ -180,6 +248,10 @@
       "bytes": 1987,
       "sha256": "1dc5c7df6b7e1cd79376e90c723e0e4c8bc602764439e5e0521c9080b5816e1c"
     },
+    "src/kendama/ports/feedback_can.py": {
+      "bytes": 7539,
+      "sha256": "c909ef4a941c3d7a0b88f7aefbaa7f3933b1286dd7b823a7b9659ac893053621"
+    },
     "src/kendama/ports/hbm_detector.py": {
       "bytes": 1192,
       "sha256": "f4a932fd74a93d606cc237794a58c2a15222f59cb560859afb591af01466ce84"
@@ -188,9 +260,17 @@
       "bytes": 325,
       "sha256": "4d9acf9263c9597d3f5f21d991e21e7fd504fde5f63dbb82560ee55659a08b9f"
     },
+    "src/kendama/ports/live_inputs.py": {
+      "bytes": 3452,
+      "sha256": "9e814464ab4e344ba8fedb053e6fcd405bc620a01bc764d12f71e39c02a2ef03"
+    },
     "src/kendama/ports/yolo_decode.py": {
       "bytes": 2917,
       "sha256": "d11ee17308894e6f288b810c75cbc5edbd6e9c81415e275fbfc503e0e4f10aad"
+    },
+    "src/kendama/robot.py": {
+      "bytes": 10324,
+      "sha256": "fb617dfb05c35c7fea25962d794460751f4e3113fbea75f9bb7541353f39519e"
     },
     "src/kendama/tracking.py": {
       "bytes": 5377,
@@ -204,17 +284,41 @@
       "bytes": 173,
       "sha256": "791be89ede1573cd951c840a5ea3bc97ffdb66308ff2d3a57e0eab478fa0d4ff"
     },
+    "tests/test_continuous_trials.py": {
+      "bytes": 2698,
+      "sha256": "7d4c5722bf850e932c90a9a8912a35f6c1abafc665cc86642a6ab7866bd357a7"
+    },
     "tests/test_contracts.py": {
-      "bytes": 1790,
-      "sha256": "bf15ee0660e37e4f3cc17cf8da592e0479de38fa79f594e8d81906b9c418e6f4"
+      "bytes": 2645,
+      "sha256": "09759bb722724035d97221594bf1f4b3f5efb720a92758660f0d37e499a8b7d2"
+    },
+    "tests/test_feedback_can.py": {
+      "bytes": 1677,
+      "sha256": "96df5cec9c8d57f0db2ba1e7b8401f5562af1f64bf7d01ff40ff33a5447f7793"
+    },
+    "tests/test_live_inputs.py": {
+      "bytes": 864,
+      "sha256": "1d8d7735bbf8c18e9d4c5975d68970dee899aca97e9fc44ef46ae36da1c94438"
     },
     "tests/test_policy_planner.py": {
-      "bytes": 3898,
-      "sha256": "2517a05deeaf6bb715014b8df445ecf84557baf3ab6ea0c7336ce2b580958154"
+      "bytes": 4798,
+      "sha256": "636760b152b429feb357ccfd3fda67fb68a7f7779f858063bd9e0e95b5103807"
+    },
+    "tests/test_sdk_transport.py": {
+      "bytes": 1856,
+      "sha256": "ab895814952ef0ebf3c29e1810100bf86fb3a4c3376179391cefffaf096b0979"
     },
     "tests/test_tracking.py": {
       "bytes": 2061,
       "sha256": "44dc0517df592a95138d44055912f8d999f7060fe68921ee7c44105e49070640"
+    },
+    "tests/test_vision_launcher.py": {
+      "bytes": 1530,
+      "sha256": "1b3ddca7e1722dd086bde0739dba5ad79a631a74465f1f6eb098ae10ce0cf1df"
+    },
+    "validation/additional_board_run_20261206.json": {
+      "bytes": 6941,
+      "sha256": "70558f1a7478e8472650b8e9c895af75abcde8dcdcdf491ae291b4e137a9c58b"
     },
     "validation/analytic_backend_comparison.json": {
       "bytes": 1605,
@@ -223,6 +327,10 @@
     "validation/delivery.json": {
       "bytes": 5865,
       "sha256": "bc1eb2fd6a9d3adb737787a92e60a4ca0f0a2ad8fd602373c4d53be98dbf2d7c"
+    },
+    "validation/encoder_module_identity.json": {
+      "bytes": 799,
+      "sha256": "4e409c9f3c28042743159d5c02a2455bc28eaedb9f2a67a82ea27263ee4e72c8"
     },
     "validation/environment.json": {
       "bytes": 1047,
@@ -243,6 +351,10 @@
     "validation/historical/policy_io.npz": {
       "bytes": 11768,
       "sha256": "b91876c2799d57921e5779a1928ffef34d4709bafe72ee89d5f6d2874e0ea6af"
+    },
+    "validation/historical/portable_planner_golden.npz": {
+      "bytes": 12331,
+      "sha256": "bf9ca1bad229486f9982afe0bf1c9b5b2288484ef827e5e5f8b56e953da99c08"
     },
     "validation/historical/videos/global_final_trials.mp4": {
       "bytes": 1454179,
@@ -289,8 +401,16 @@
       "sha256": "154ec30bf0bfd69597333b05ac7522eb5a9ad77395adcd865ff3b3db777bd462"
     },
     "validation/package_portability.json": {
-      "bytes": 3224,
-      "sha256": "67b350e67e3c14e8aa0893d76e2c073f6cd55182bc1c6a817f907b6fb6fe23a3"
+      "bytes": 3401,
+      "sha256": "df65532928ef760514af9c16d587ce0bb44663a37f7455cd9ac6e9e278098d6f"
+    },
+    "validation/portable_planner_acceptance.json": {
+      "bytes": 55434,
+      "sha256": "9ec23ae35a052de846cd11b2432d173e980065ceed82ec4af811f72fecd3c265"
+    },
+    "validation/real_20_attempts_20261206.json": {
+      "bytes": 7723,
+      "sha256": "a4d66d3672133c5ae029e3510a45a31ef236451bab9097695292d7e460cdd8fd"
     },
     "validation/real_missing_ball/inference.jsonl": {
       "bytes": 2664,
@@ -337,16 +457,16 @@
       "sha256": "63a88087035a939dc81af13e27b9ba32b586a5b2094d3ecf2d424813e7ad0642"
     },
     "validation/本次验收.md": {
-      "bytes": 4452,
-      "sha256": "8df43a15db84d406ce4f312bc76c0067d50543cf4a8ae31a291962536ce6dd52"
+      "bytes": 6113,
+      "sha256": "20995a9308ae6db555055e61402ff6a368cdc754f13d73924c58db70262c8b41"
     },
     "本地检查.cmd": {
       "bytes": 690,
       "sha256": "be0befbf9cef49776c9fbba5373397f865392bbac1913bea253cb97021fc59c5"
     },
     "检查入口.html": {
-      "bytes": 2729,
-      "sha256": "7ba036c3cb241eb0d2fbef17c09c40ef98dd6c95db7ceff5f22f6c23c2524588"
+      "bytes": 2872,
+      "sha256": "49eabf6c2d39b162d14457fb2b0dcb19ea334098771bdfde68f20d9e7c3a3d54"
     }
   }
 }

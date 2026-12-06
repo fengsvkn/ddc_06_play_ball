@@ -62,3 +62,15 @@ def test_original_simulator_golden_references(project):
         planner.step(action)
         actual=np.r_[planner.ik_goal,planner.q,planner.v,planner.a]
         np.testing.assert_allclose(actual,expected,atol=1e-10,rtol=0)
+
+def test_portable_solver_profile_golden_and_bounds(project):
+    data=np.load(project.root/'validation/historical/portable_planner_golden.npz')
+    control=dict(project.control,solver_input_decimals=9)
+    planner=ReferencePlanner(make_kinematics(project),control);refs=[]
+    for action,expected in zip(data['actions'],data['expected']):
+        result=planner.step(action);refs.extend(result['references'])
+        np.testing.assert_allclose(np.r_[planner.ik_goal,planner.q,planner.v,planner.a],expected,atol=1e-10,rtol=0)
+    v=np.array([r['dq_rad_s'] for r in refs]);a=np.array([r['ddq_rad_s2'] for r in refs])
+    assert np.all(np.max(abs(v),axis=0)<=np.array(control['max_velocity_rad_s'])+1e-8)
+    assert np.all(np.max(abs(a),axis=0)<=np.array(control['max_acceleration_rad_s2'])+1e-8)
+    assert np.all(np.max(abs(np.diff(a,axis=0)/.005),axis=0)<=np.array(control['max_jerk_rad_s3'])+1e-6)

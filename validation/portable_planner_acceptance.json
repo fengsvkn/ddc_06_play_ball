@@ -1,0 +1,1878 @@
+{
+  "actuation": false,
+  "scope": "120 identical policy actions; original golden references preserved",
+  "solver_input_decimals": 9,
+  "windows_arm_max_absolute_difference": {
+    "actual": 9.325873406851315e-15,
+    "references": 8.881784197001252e-15
+  },
+  "max_difference_to_original_q_rad": 0.010949684631620604,
+  "original_bitwise_parity": false,
+  "portable_profile_parity_pass": true,
+  "closed_loop_original_rgb_detector": {
+    "scope": "ONNX closed loop, original learned RGB detector and original estimator, new 9-decimal solver input canonicalization; excludes S600 YOLO+KF and real motors",
+    "model_sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64",
+    "successes": 8,
+    "episodes": [
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 16,
+        "horizontal_error_m": 6.3516952075846516e-06,
+        "relative_speed_m_s": 5.8500908446999096e-05,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.259999999999922,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.5176030797495992,
+        "max_ball_above_cup_m": 0.12822776089521926,
+        "peak_upward_speed_m_s": 2.286675855088852,
+        "max_joint_speed_ratio": 0.9121353839957355,
+        "max_motor_torque_ratio": 0.4280501044724758,
+        "max_tendon_length_m": 0.2500140027936173,
+        "max_rope_extension_m": 1.400279361729595e-05,
+        "max_rope_tension_N": 2.608948495928798,
+        "launch_time": 1.6684999999998718,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9599999999998396,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.3725620793818076,
+          -0.021353372358000135,
+          0.4512847047370431
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.0004859297433802423,
+        "task": "swing",
+        "min_catch_distance_m": 0.00048542920850876587,
+        "min_slow_catch_distance_m": 0.00048743377652522336,
+        "max_joint_excursion_deg": [
+          9.148183809696476,
+          11.146228927482793,
+          18.001038801003595,
+          12.682812162135555,
+          9.073496813696963,
+          0.04077739988024676
+        ],
+        "joint_travel_deg": [
+          9.259452312867413,
+          69.3904803518394,
+          75.85745877010322,
+          62.76256376987986,
+          9.123146784494443,
+          0.1728500947288787
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.6105650316543685,
+          1.5350875067626333,
+          2.0979113831901914,
+          1.2702301073400142,
+          0.6494619826381702,
+          0.14491960467510442
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.534724223578138,
+          27.564513115738848,
+          52.99671701140604,
+          179.4781327532176,
+          43.88726178579303,
+          200.626306767652
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47625.205936405844,
+          65036.006322539266,
+          127423.90755120023,
+          390311.33323323436,
+          119804.24069490613,
+          401255.2956963168
+        ],
+        "peak_command_speed_rad_s": [
+          0.576,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.5759999752362553,
+          4.851443305456304e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.047857937173506435
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.90552626038581,
+          135.81105200883582,
+          169.76381477903234,
+          203.71657751120864,
+          67.90552574413144,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.684734973141203,
+          1.756859973958407,
+          2.3789818197883084,
+          1.4326670484444075,
+          0.6948409107617682,
+          0.033837186827479465
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.6716914036769369,
+          10.682394358598794,
+          11.985402925229323,
+          3.377223346871463,
+          0.3515093582672966,
+          0.2984022137941361
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.28845164877772317,
+          2.2418741501622237,
+          2.208097329273014,
+          1.3813584830988055,
+          0.23926676767100993,
+          0.029848930453016637
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121000,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      },
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 16,
+        "horizontal_error_m": 5.433988948722601e-06,
+        "relative_speed_m_s": 0.00013104311775671422,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.259999999999922,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.5174009363230335,
+        "max_ball_above_cup_m": 0.12777679680253862,
+        "peak_upward_speed_m_s": 2.2859789838358933,
+        "max_joint_speed_ratio": 0.9125999238826583,
+        "max_motor_torque_ratio": 0.4280559565512583,
+        "max_tendon_length_m": 0.2500139658155897,
+        "max_rope_extension_m": 1.396581558971155e-05,
+        "max_rope_tension_N": 2.6075347062688374,
+        "launch_time": 1.6684999999998718,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9599999999998396,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.37268466881260875,
+          -0.018312711446520392,
+          0.45128608680107496
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.0004860070250275461,
+        "task": "swing",
+        "min_catch_distance_m": 0.00048560001755756243,
+        "min_slow_catch_distance_m": 0.0004889735558374012,
+        "max_joint_excursion_deg": [
+          8.936232265411231,
+          11.146254466166276,
+          18.02133746737533,
+          12.702994101762814,
+          8.858793220805012,
+          0.04027192191396352
+        ],
+        "joint_travel_deg": [
+          9.055499643964264,
+          69.39523045829094,
+          75.97495122811787,
+          62.790009384334496,
+          8.905825030585975,
+          0.15565504394657365
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.6063236162082778,
+          1.535094833799403,
+          2.098979824930114,
+          1.2702119093266,
+          0.6455053747530487,
+          0.11812718040544108
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.544337680974213,
+          27.564513115738848,
+          52.99671701140604,
+          189.94130055470734,
+          40.780801443875426,
+          160.47013558490988
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47611.54578556819,
+          65036.006322539266,
+          127423.90755120023,
+          393758.3381023716,
+          100870.96001937006,
+          320932.4437247154
+        ],
+        "peak_command_speed_rad_s": [
+          0.576,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.5759999999999998,
+          4.851443305456304e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.049410329339973164
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.90552631893654,
+          135.8110519341853,
+          169.76381477395552,
+          203.71657751120864,
+          67.90552631897029,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.684656654365207,
+          1.7568684543482282,
+          2.3815209589735553,
+          1.4326654225366102,
+          0.6934736468633805,
+          0.029977577812697675
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.6716169804377976,
+          10.682447282844027,
+          11.985566783435232,
+          3.3117796601998974,
+          0.3272239140852204,
+          0.24316417706768145
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.28656014831596077,
+          2.2418906481062004,
+          2.208156498709639,
+          1.3814933463014751,
+          0.22804626823032126,
+          0.029343452486733385
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121001,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      },
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 22,
+        "horizontal_error_m": 1.3486388833915255e-06,
+        "relative_speed_m_s": 9.792726956627326e-05,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.3599999999999555,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.5105055900179698,
+        "max_ball_above_cup_m": 0.11861129217183541,
+        "peak_upward_speed_m_s": 2.262499613440922,
+        "max_joint_speed_ratio": 0.9121409721470068,
+        "max_motor_torque_ratio": 0.4282533487936587,
+        "max_tendon_length_m": 0.2500142049711033,
+        "max_rope_extension_m": 1.4204971103326525e-05,
+        "max_rope_tension_N": 2.613958620553365,
+        "launch_time": 1.6644999999998722,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9399999999998419,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.37659310296496196,
+          -0.017756857440236563,
+          0.45130128735507113
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.00048556802505417274,
+        "task": "swing",
+        "min_catch_distance_m": 0.0003370490391471111,
+        "min_slow_catch_distance_m": 0.0004858306763570962,
+        "max_joint_excursion_deg": [
+          8.52155601544123,
+          11.147108611571344,
+          18.005046609381875,
+          13.254329512255298,
+          8.456861450185269,
+          0.03721007287531925
+        ],
+        "joint_travel_deg": [
+          8.639139272628459,
+          69.34311718894192,
+          76.2669752144428,
+          63.290495903674774,
+          8.503356929514657,
+          0.12276334686814379
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.6041089856315474,
+          1.5353308533749834,
+          2.0979242359381156,
+          1.2693475497925804,
+          0.57794369259772,
+          0.05685071737384208
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.536143243030672,
+          27.564513115738848,
+          52.99671701140604,
+          220.94598831412367,
+          29.089900958277244,
+          64.42558459484191
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47611.64310075854,
+          65036.006322539266,
+          127423.90755120023,
+          446348.1681749781,
+          78293.22996551332,
+          128879.71012881365
+        ],
+        "peak_command_speed_rad_s": [
+          0.576,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.5760000000000001,
+          4.851443305456304e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.04688816894007136
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.90552574413144,
+          135.8110519341853,
+          169.76381476054092,
+          203.71657751120864,
+          67.90552562783914,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.6844873581425818,
+          1.757142700966042,
+          2.379054733939065,
+          1.4323048772547855,
+          0.6455055705394575,
+          0.00953971452814793
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.6720750532377842,
+          10.684273079039157,
+          11.991093766222443,
+          3.3757128748305556,
+          0.2321905721317509,
+          0.11683974346133826
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.2744730140673738,
+          2.2424537202928327,
+          2.2101466477326013,
+          1.3858537119321772,
+          0.1983428269950286,
+          0.026281603448089122
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121002,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      },
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 20,
+        "horizontal_error_m": 2.7789064443633617e-06,
+        "relative_speed_m_s": 2.47738168701582e-05,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.339999999999949,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.5127219178300658,
+        "max_ball_above_cup_m": 0.12120646864773532,
+        "peak_upward_speed_m_s": 2.2698537620928056,
+        "max_joint_speed_ratio": 0.9126053152842293,
+        "max_motor_torque_ratio": 0.4281898219815149,
+        "max_tendon_length_m": 0.25001416342826205,
+        "max_rope_extension_m": 1.4163428262048416e-05,
+        "max_rope_tension_N": 2.6137222037904064,
+        "launch_time": 1.665999999999872,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9599999999998396,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.37534934419575555,
+          -0.020227407213355406,
+          0.451281251464033
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.0004855632288427447,
+        "task": "swing",
+        "min_catch_distance_m": 0.00047250871787884633,
+        "min_slow_catch_distance_m": 0.00048619052612054525,
+        "max_joint_excursion_deg": [
+          8.775962925753753,
+          11.146832533061339,
+          17.944190443166345,
+          13.104533777276552,
+          8.718235030735045,
+          0.04165438769190615
+        ],
+        "joint_travel_deg": [
+          8.881783092061717,
+          69.17071944257751,
+          76.081896800852,
+          63.14495770878831,
+          8.765775936825584,
+          0.1500904328769937
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.6039660454127911,
+          1.535254139231248,
+          2.098992225153727,
+          1.2696581572334515,
+          0.6019910391275074,
+          0.08913376354303673
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.53495467375929,
+          27.564513115738848,
+          52.99671701140604,
+          203.4066370547281,
+          29.089442822612227,
+          121.76801797290298
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47593.655664971055,
+          65036.006322539266,
+          127423.90755120023,
+          422538.5372978942,
+          78283.65392468152,
+          243518.93754172666
+        ],
+        "peak_command_speed_rad_s": [
+          0.576,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.576,
+          6.850232442778069e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.06790552551177104
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.90552618445122,
+          135.8110519341853,
+          169.76381476054092,
+          203.71657751120864,
+          67.90552594096066,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.6843844367765883,
+          1.7570538566388296,
+          2.3815737742582685,
+          1.4324662577101164,
+          0.6620342993037772,
+          0.018798066744441292
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.6724030320145309,
+          10.6836607579198,
+          11.989315015482417,
+          3.446235146196229,
+          0.287020322685778,
+          0.1854179988613377
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.27981920177709013,
+          2.242267631930423,
+          2.2095086293054433,
+          1.38448354811801,
+          0.2144143929391657,
+          0.030725918264676022
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121003,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      },
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 20,
+        "horizontal_error_m": 2.672540704856227e-06,
+        "relative_speed_m_s": 3.637064531925654e-05,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.339999999999949,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.5158220309890668,
+        "max_ball_above_cup_m": 0.12571916752150047,
+        "peak_upward_speed_m_s": 2.280488592959112,
+        "max_joint_speed_ratio": 0.9131906495653547,
+        "max_motor_torque_ratio": 0.4281009395130872,
+        "max_tendon_length_m": 0.25001407928028074,
+        "max_rope_extension_m": 1.4079280280743234e-05,
+        "max_rope_tension_N": 2.611206030182174,
+        "launch_time": 1.6674999999998719,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9599999999998396,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.373599534164187,
+          -0.02208072388443979,
+          0.4512861093581554
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.00048563189795702844,
+        "task": "swing",
+        "min_catch_distance_m": 0.0004854171589696529,
+        "min_slow_catch_distance_m": 0.0004865485178282751,
+        "max_joint_excursion_deg": [
+          9.148400583183241,
+          11.146451084445456,
+          17.972257768276986,
+          12.959388932496012,
+          9.089185599490701,
+          0.04094700728785838
+        ],
+        "joint_travel_deg": [
+          9.262267382883078,
+          69.50464922647879,
+          76.1089804525369,
+          63.05958031037839,
+          9.139513423188179,
+          0.17296485373588197
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.6042558617670439,
+          1.5351495672448254,
+          2.1003384940003156,
+          1.2700458321373698,
+          0.6336041525756557,
+          0.1256267828517945
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.537429992379955,
+          27.564513115738848,
+          52.99671701140604,
+          209.13390443246527,
+          52.44888069591247,
+          169.10042802067764
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47605.89411101971,
+          65036.006322539266,
+          127423.90755120023,
+          401111.79390037304,
+          86692.93928155639,
+          338211.37342054216
+        ],
+        "peak_command_speed_rad_s": [
+          0.5760000000000001,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.576,
+          4.851443305456304e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.04688816894007136
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.90552638841385,
+          135.8110519341853,
+          169.76381476054092,
+          203.71657751120864,
+          67.90552551177242,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.6846325893195259,
+          1.7569321069320916,
+          2.3797222726075677,
+          1.43262423958649,
+          0.681441347198806,
+          0.027111773728133153
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.6721248910137093,
+          10.682855207951246,
+          11.986826306366442,
+          3.279646543077378,
+          0.30851376589834045,
+          0.2584773807083474
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.2893158416226376,
+          2.2420178338721897,
+          2.2086120895555754,
+          1.382515624560318,
+          0.2305503330984287,
+          0.03001853786062825
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121004,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      },
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 20,
+        "horizontal_error_m": 2.1441259101818136e-06,
+        "relative_speed_m_s": 7.48758395541138e-05,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.339999999999949,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.5195142924519969,
+        "max_ball_above_cup_m": 0.13105278035739243,
+        "peak_upward_speed_m_s": 2.2935699773139793,
+        "max_joint_speed_ratio": 0.9123739686851181,
+        "max_motor_torque_ratio": 0.4279954662731978,
+        "max_tendon_length_m": 0.25001395875695653,
+        "max_rope_extension_m": 1.3958756956533591e-05,
+        "max_rope_tension_N": 2.6068210719277,
+        "launch_time": 1.6699999999998716,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9599999999998396,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.37145648094267647,
+          -0.023232810939899654,
+          0.4513105113405743
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.0004856734696976339,
+        "task": "swing",
+        "min_catch_distance_m": 0.00048567792019501725,
+        "min_slow_catch_distance_m": 0.0004875500985510609,
+        "max_joint_excursion_deg": [
+          9.45161590361826,
+          11.145995007453964,
+          17.978015901759008,
+          12.807883527915402,
+          9.393939129930908,
+          0.04065767467167297
+        ],
+        "joint_travel_deg": [
+          9.560961285418475,
+          69.67898624386137,
+          76.09908872181212,
+          62.95164264327477,
+          9.446540230630273,
+          0.21074891197554999
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.6199578302665772,
+          1.535023918181283,
+          2.0984601279757715,
+          1.2703955696170703,
+          0.6664479854427994,
+          0.18853948568511403
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.539906557008713,
+          27.564513115738848,
+          52.99671701140604,
+          186.89381454843138,
+          76.15055800277229,
+          249.79357813625225
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47606.460359115415,
+          65036.006322539266,
+          127423.90755120023,
+          362553.1869314366,
+          140324.8214141153,
+          499563.625626281
+        ],
+        "peak_command_speed_rad_s": [
+          0.576,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.5759999752362553,
+          4.851443305456304e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.04688816894007136
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.9055258130754,
+          135.81105198197906,
+          169.7638147608096,
+          203.71657751120864,
+          67.90552607751543,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.6846933240129888,
+          1.756785493582981,
+          2.3798343657243595,
+          1.4326714415297044,
+          0.6933840271917918,
+          0.044038739029701825
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.6716513645643134,
+          10.681935131653745,
+          11.983873055649537,
+          3.254912667596183,
+          0.40343019348402187,
+          0.3880376615762136
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.29962185123481766,
+          2.241727513488655,
+          2.207542002993974,
+          1.380088180969307,
+          0.25407050124440705,
+          0.029729205244442843
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121005,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      },
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 21,
+        "horizontal_error_m": 2.430856323749899e-06,
+        "relative_speed_m_s": 4.164789844704732e-05,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.339999999999949,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.5106846172426756,
+        "max_ball_above_cup_m": 0.11886187440034168,
+        "peak_upward_speed_m_s": 2.263123891482471,
+        "max_joint_speed_ratio": 0.9123827990868493,
+        "max_motor_torque_ratio": 0.4282481870369506,
+        "max_tendon_length_m": 0.25001418960740557,
+        "max_rope_extension_m": 1.4189607405568072e-05,
+        "max_rope_tension_N": 2.6132265630732143,
+        "launch_time": 1.6644999999998722,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9399999999998419,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.3765033576782929,
+          -0.017120568728100728,
+          0.4513068727291918
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.00048555448945764024,
+        "task": "swing",
+        "min_catch_distance_m": 0.0003421305732423803,
+        "min_slow_catch_distance_m": 0.000486124320874782,
+        "max_joint_excursion_deg": [
+          8.650375258830485,
+          11.147088267814866,
+          17.96078572654809,
+          13.174005465905624,
+          8.587127636363867,
+          0.038748750774939084
+        ],
+        "joint_travel_deg": [
+          8.759662478920408,
+          69.10082252716744,
+          76.10772507110318,
+          63.18961862315168,
+          8.632841226253966,
+          0.1215878240481629
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.6039986935655107,
+          1.5353258755319528,
+          2.0984804378997532,
+          1.2693754315402397,
+          0.5772820770777726,
+          0.05263653871425627
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.53549591641114,
+          27.564513115738848,
+          54.12340009444072,
+          225.35101639334943,
+          29.086629533548347,
+          67.91206394839345
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47605.86174274988,
+          65036.006322539266,
+          127423.90755120023,
+          431422.5078028831,
+          78286.43196700122,
+          135829.89190317926
+        ],
+        "peak_command_speed_rad_s": [
+          0.576,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.5759999999999998,
+          4.851443305456304e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.04688816894007136
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.90552619318113,
+          135.8110519341853,
+          169.76381476054092,
+          203.71657751120864,
+          67.90552574413144,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.6843268472024082,
+          1.7571367824096868,
+          2.3799306478070776,
+          1.4323214593587135,
+          0.6469252462029665,
+          0.01042117757736767
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.6721560502045588,
+          10.684231746066478,
+          11.990949237034616,
+          3.3156904538649483,
+          0.23917524958743722,
+          0.10826559792927035
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.27163330457294366,
+          2.2424405816306856,
+          2.2100948021540505,
+          1.385745424609435,
+          0.19913471934239146,
+          0.027820281347708954
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121006,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      },
+      {
+        "is_success": true,
+        "termination_reason": "caught_after_throw",
+        "hold_seconds": 0.3,
+        "max_hold_seconds": 0.3,
+        "cup_contact_frames": 19,
+        "horizontal_error_m": 1.909151663455238e-06,
+        "relative_speed_m_s": 7.103850045711496e-05,
+        "difficulty": 1.0,
+        "simulation_seconds": 2.319999999999942,
+        "has_launched": true,
+        "has_been_above_cup": true,
+        "max_ball_rise_m": 0.512030808415901,
+        "max_ball_above_cup_m": 0.1204698753278628,
+        "peak_upward_speed_m_s": 2.2676129762160304,
+        "max_joint_speed_ratio": 0.9132253584210032,
+        "max_motor_torque_ratio": 0.42820960759667853,
+        "max_tendon_length_m": 0.2500141419404077,
+        "max_rope_extension_m": 1.4141940407719211e-05,
+        "max_rope_tension_N": 2.6120361512799724,
+        "launch_time": 1.665499999999872,
+        "above_cup_time": 1.6799999999998705,
+        "first_cup_contact_time": 1.9599999999998396,
+        "string_length_m": 0.25,
+        "initial_ball_position": [
+          0.3757590096915749,
+          -0.01707052007592993,
+          0.4513009478491654
+        ],
+        "initial_ball_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "domain_parameters": {
+          "rope_length_m": 0.25,
+          "rope_diameter_m": 0.002,
+          "ball_mass_scale": 1.0,
+          "tool_mass_scale": 1.0,
+          "sliding_friction": 0.65,
+          "torsional_friction": 0.015,
+          "rolling_friction": 0.001,
+          "contact_time_constant_s": 0.006,
+          "contact_damping_ratio": 1.0,
+          "joint_damping_scale": 1.0,
+          "kp_scale": 1.0,
+          "kd_scale": 1.0,
+          "available_torque_scale": 1.0,
+          "right_link_mass_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "action_delay_ticks": 0,
+          "observation_delay_ticks": 0,
+          "relative_position_noise_std_m": 0.0,
+          "relative_velocity_noise_std_m_s": 0.0,
+          "encoder_noise_std_rad": 0.0,
+          "joint_velocity_noise_std_rad_s": 0.0,
+          "rope_model": "inextensible_unilateral_tendon_limit",
+          "actuation_delay_s": 0.005,
+          "gravity_error_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vertical_error_m": 0.000485552250568122,
+        "task": "swing",
+        "min_catch_distance_m": 0.0004855560038675687,
+        "min_slow_catch_distance_m": 0.00048624688464969347,
+        "max_joint_excursion_deg": [
+          8.98043290407972,
+          11.14692227471273,
+          17.944680170831354,
+          13.115090668772028,
+          8.915696038639863,
+          0.042780780717131345
+        ],
+        "joint_travel_deg": [
+          9.107868016048956,
+          68.69061375868515,
+          76.1073698340963,
+          63.0842482937645,
+          8.962043134386906,
+          0.1375874085854968
+        ],
+        "motion_limits": {
+          "workspace_lo_m": [
+            -0.1,
+            -0.04,
+            -0.1
+          ],
+          "workspace_hi_m": [
+            0.14,
+            0.025,
+            0.1
+          ],
+          "joint_excursion_deg": [
+            12,
+            30,
+            35,
+            35,
+            12,
+            10
+          ],
+          "joint_speed_rad_s": [
+            0.8,
+            2.0,
+            2.3,
+            2.8,
+            0.8,
+            0.8
+          ],
+          "motion_penalty": 0.002,
+          "acceleration_penalty": 0.0006,
+          "joint_acceleration_rad_s2": [
+            6,
+            12,
+            15,
+            18,
+            6,
+            6
+          ],
+          "joint_jerk_rad_s3": [
+            60,
+            120,
+            150,
+            180,
+            60,
+            60
+          ],
+          "continuous_joint_commands": true,
+          "command_bandwidth_rad_s": 18.0
+        },
+        "peak_joint_speed_rad_s": [
+          0.604003744764801,
+          1.53528038964186,
+          2.100418324368307,
+          1.2695680056674845,
+          0.6125955254416217,
+          0.060422291659061045
+        ],
+        "peak_joint_acceleration_rad_s2": [
+          19.54327377395122,
+          27.564513115738848,
+          52.99671701140604,
+          192.497436920114,
+          36.35516829851897,
+          82.28763397680449
+        ],
+        "peak_joint_jerk_rad_s3": [
+          47623.31899217636,
+          65036.006322539266,
+          127423.90755120023,
+          389864.8951156433,
+          96058.85417702544,
+          164564.28280175957
+        ],
+        "peak_command_speed_rad_s": [
+          0.576,
+          1.3750046902948514,
+          1.6559986967285862,
+          1.418854533381991,
+          0.5759999752362553,
+          4.851443305456304e-05
+        ],
+        "peak_command_acceleration_rad_s2": [
+          4.594507015841838,
+          9.189014031683676,
+          11.486267539604595,
+          13.783521047525515,
+          4.594507015841838,
+          0.04728320889284538
+        ],
+        "peak_command_jerk_rad_s3": [
+          67.90552641195902,
+          135.8110519477722,
+          169.76381476054092,
+          203.71657751120864,
+          67.90552574413144,
+          67.90552551177103
+        ],
+        "peak_joint_control_step_deg": [
+          0.6841235089523063,
+          1.757083965541554,
+          2.382400833691589,
+          1.4324243410760795,
+          0.6729718134908991,
+          0.01592580993534268
+        ],
+        "peak_raw_motor_torque_nm": [
+          0.671668817860734,
+          10.683866193647804,
+          11.989869012706999,
+          3.2437578160146354,
+          0.25274387002140253,
+          0.12424935339637116
+        ],
+        "planning_torque_budget_nm": [
+          18.0,
+          18.0,
+          18.0,
+          5.25,
+          6.0,
+          6.0
+        ],
+        "torque_budget_violation": false,
+        "peak_tracking_error_deg": [
+          0.2722380716972419,
+          2.242329077921947,
+          2.2097073412617636,
+          1.3849168010917796,
+          0.19833512766314873,
+          0.031852311289901215
+        ],
+        "plant_variant": "nominal",
+        "reference_fallback_count": 0,
+        "reference_fallback_errors": [],
+        "other_tool_contact": false,
+        "seed": 121007,
+        "strength": 0.0,
+        "recoveries": 0,
+        "execution": "ONNX closed loop",
+        "post_success_target_s": 0.0,
+        "post_success_held_s": 0.0
+      }
+    ],
+    "new_yolo_kf_validated": false,
+    "actuation": false
+  },
+  "new_yolo_kf_closed_loop_validated": false
+}

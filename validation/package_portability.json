@@ -8,7 +8,7 @@
       ],
       "returncode": 0,
       "stdout": {
-        "verified_files": 82,
+        "verified_files": 114,
         "pass": true,
         "failures": [],
         "actuation": false
@@ -67,8 +67,8 @@
         },
         "last_status": "active",
         "timings_ms": {
-          "p50": 0.4241999995429069,
-          "p95": 0.5252499904599972
+          "p50": 0.4453000001376495,
+          "p95": 1.080400004866533
         },
         "references": 580,
         "catch_success": null,
@@ -107,6 +107,7 @@
   "model_and_config_source": "Extracted project only",
   "no_hardware_or_network_access_during_check_and_replay": true,
   "actuation": false,
-  "board_environment_verified": false,
+  "board_environment_verified": true,
+  "board_environment_verification_scope": "Existing deployed Python 3.12 inference/Python 3.10 SDK environment; see docs/板端部署记录.md. This package check is offline.",
   "manifest_after_test_change": "Final manifest only adds this evidence report; tested code and resources unchanged"
 }

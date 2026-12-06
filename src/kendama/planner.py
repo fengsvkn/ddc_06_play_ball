@@ -25,6 +25,15 @@ class ReferencePlanner:
             J=np.vstack([J[:3],J[3:]*weight])
             dq=J.T@np.linalg.solve(J@J.T+np.eye(6)*self.c['ik_damping'],error)
             desired=np.clip(desired+np.clip(dq,-self.c['ik_step_clip_rad'],self.c['ik_step_clip_rad']),self.limits[:,0],self.limits[:,1])
+        decimals=self.c.get('solver_input_decimals')
+        if decimals is not None:
+            if type(decimals) is not int or not 8<=decimals<=12:raise ValueError('Invalid solver input precision')
+            # Canonical inputs prevent sub-nanoradian platform differences from
+            # selecting different synchronized Ruckig branches in later ticks.
+            # This is an independently validated planner profile, not the old
+            # simulator's bit-for-bit trajectory. No motor gain/range changes.
+            desired=np.round(desired,decimals)
+            self.q=np.round(self.q,decimals);self.v=np.round(self.v,decimals);self.a=np.round(self.a,decimals)
         inp=InputParameter(6);inp.current_position=self.q.tolist();inp.current_velocity=self.v.tolist();inp.current_acceleration=self.a.tolist()
         inp.target_position=desired.tolist();inp.target_velocity=[0.]*6;inp.target_acceleration=[0.]*6
         inp.max_velocity=self.c['max_velocity_rad_s'];inp.max_acceleration=self.c['max_acceleration_rad_s2'];inp.max_jerk=self.c['max_jerk_rad_s3']

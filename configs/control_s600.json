@@ -1,0 +1,92 @@
+{
+  "home_rad": [
+    0.0,
+    0.85,
+    -1.55,
+    0.7,
+    0.0,
+    0.0
+  ],
+  "policy_dt_s": 0.02,
+  "physics_dt_s": 0.0005,
+  "reference_dt_s": 0.005,
+  "packet_sample_offset_s": 0.0005,
+  "cartesian_increment_m": 0.04,
+  "horizon_s": 9.0,
+  "workspace_lo_m": [
+    -0.1,
+    -0.04,
+    -0.1
+  ],
+  "workspace_hi_m": [
+    0.14,
+    0.025,
+    0.1
+  ],
+  "target_limits_rad": [
+    [
+      -0.20943951023931956,
+      0.20943951023931956
+    ],
+    [
+      0.32640122440170116,
+      1.3735987755982988
+    ],
+    [
+      -2.1608652381980153,
+      -0.9391347618019847
+    ],
+    [
+      0.08913476180198465,
+      1.3108652381980153
+    ],
+    [
+      -0.20943951023931956,
+      0.20943951023931956
+    ],
+    [
+      -0.17453292519943295,
+      0.17453292519943295
+    ]
+  ],
+  "max_velocity_rad_s": [
+    0.576,
+    1.44,
+    1.656,
+    2.016,
+    0.576,
+    0.576
+  ],
+  "max_acceleration_rad_s2": [
+    4.594507015841838,
+    9.189014031683676,
+    11.486267539604595,
+    13.783521047525515,
+    4.594507015841838,
+    4.594507015841838
+  ],
+  "max_jerk_rad_s3": [
+    67.90552551177103,
+    135.81105102354206,
+    169.76381377942758,
+    203.7165765353131,
+    67.90552551177103,
+    67.90552551177103
+  ],
+  "anchor_offset_cup_m": [
+    0,
+    -0.02,
+    -0.0750290025831773
+  ],
+  "rope_length_m": 0.25,
+  "ball_radius_m": 0.03,
+  "ball_mass_kg": 0.03,
+  "catch_plane_offset_m": -0.055839688982714866,
+  "ik_iterations": 14,
+  "orientation_weight": 0.3,
+  "ik_damping": 0.0001,
+  "ik_step_clip_rad": 0.12,
+  "note": "Derived from hardware_env + event_controller.configure at nominal reset; CAN sample offsets 0.0005/0.0055/0.0105/0.0155 s.",
+  "solver_input_decimals": 9,
+  "numeric_profile_note": "Canonical solver inputs at 1e-9 units; separately validated on Windows/ARM. Original control.json and golden references preserved."
+}

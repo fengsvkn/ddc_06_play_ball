@@ -46,9 +46,24 @@ class EncoderBuffer:
 def packet_from_service(report):
     if report.get('backend')!='S600 BPU / hbm_runtime':raise ValueError('Unexpected YOLO backend')
     if report.get('error'):raise ValueError('YOLO service: '+str(report['error']))
+    # The board service can publish held/predicted 2D tracks in detections.
+    # Only a detector measurement may update the 3D filter's measurement time.
+    if 'raw_detections' in report:
+        detections=[dict(row) for row in report['raw_detections']]
+        measurement_source='raw_detections'
+    else:
+        detections=[]
+        for row in report['detections']:
+            tracked=any(k in row for k in ('measurement_valid','track_state','prediction_age_ms','measurement_point_xy'))
+            if tracked:
+                if row.get('measurement_valid') is not True or row.get('measurement_point_xy') is None:continue
+                row=dict(row,point_xy=row['measurement_point_xy'])
+            detections.append(dict(row))
+        measurement_source='confirmed_measurements_or_legacy_untracked'
     packet={'frame_id':str(report['source_frame_id']),'frame_time':int(report['source_frame_id'])/1e9,
             'width':report['width'],'height':report['height'],'coordinates':'raw_original_pixels',
-            'detections':report['detections'],'source':'S600 BPU / hbm_runtime'}
+            'detections':detections,'source':'S600 BPU / hbm_runtime',
+            'measurement_source':measurement_source}
     validate_packet(packet)
     return packet
 

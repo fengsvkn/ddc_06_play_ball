@@ -31,3 +31,18 @@ def test_nv12_letterbox_and_keypoint_backmap():
     outputs[0][0,40,40,0]=10;outputs[2][0,40,40,2]=10
     rows=detect(outputs,meta);assert len(rows)==1 and rows[0]['class_id']==0
     np.testing.assert_allclose(rows[0]['point_xy'],[320,240],atol=1e-6)
+
+def test_service_predictions_never_become_measurements(project):
+    r=json.loads((project.root/'examples/real_static_detection.json').read_text(encoding='utf-8'))
+    original=dict(r['detections'][0])
+    tracked=dict(original,measurement_valid=False,track_state='predicted',prediction_age_ms=150)
+    r['detections']=[tracked];r['raw_detections']=[]
+    assert packet_from_service(r)['detections']==[]
+    r['raw_detections']=[original]
+    assert packet_from_service(r)['detections'][0]['point_xy']==original['point_xy']
+    del r['raw_detections']
+    assert packet_from_service(r)['detections']==[]
+    tracked['measurement_valid']=True;tracked['measurement_point_xy']=[123.,234.]
+    assert packet_from_service(r)['detections'][0]['point_xy']==[123.,234.]
+    del tracked['measurement_point_xy']
+    assert packet_from_service(r)['detections']==[]
