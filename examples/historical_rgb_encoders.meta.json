@@ -1,0 +1,29 @@
+{
+  "source": "vision_final_trials_trial03",
+  "encoders_columns": [
+    "t_s",
+    "q1_rad",
+    "q2_rad",
+    "q3_rad",
+    "q4_rad",
+    "q5_rad",
+    "q6_rad",
+    "dq1_rad_s",
+    "dq2_rad_s",
+    "dq3_rad_s",
+    "dq4_rad_s",
+    "dq5_rad_s",
+    "dq6_rad_s"
+  ],
+  "camera_pixels_columns": [
+    "t_s",
+    "u_px",
+    "v_px",
+    "radius_px",
+    "valid"
+  ],
+  "pixel_space": "undistorted_original_pixels",
+  "detector": "historical RGB segmentation, NOT S600 YOLO",
+  "no_ball_truth_columns": true,
+  "use": "Offline adapter/planner integration replay; not closed-loop success validation"
+}

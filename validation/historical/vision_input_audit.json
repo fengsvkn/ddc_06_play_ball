@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "model_sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64",
+  "hidden_truth_perturbations": [
+    {
+      "hidden_ball_offset_m": [
+        0.12,
+        0.1,
+        0.15
+      ],
+      "hidden_velocity_offset_m_s": [
+        1.2,
+        -0.3,
+        0.6
+      ],
+      "max_abs_feature_difference": 0.0,
+      "max_abs_model_output_difference": 0.0
+    },
+    {
+      "hidden_ball_offset_m": [
+        -0.1,
+        -0.07,
+        -0.12
+      ],
+      "hidden_velocity_offset_m_s": [
+        -0.5,
+        0.2,
+        -0.4
+      ],
+      "max_abs_feature_difference": 0.0,
+      "max_abs_model_output_difference": 0.0
+    },
+    {
+      "hidden_ball_offset_m": [
+        0.04,
+        -0.2,
+        0.18
+      ],
+      "hidden_velocity_offset_m_s": [
+        0,
+        0.6,
+        0.8
+      ],
+      "max_abs_feature_difference": 0.0,
+      "max_abs_model_output_difference": 0.0
+    }
+  ],
+  "inference_dependency_checks": {
+    "rgb_sensor.py": {
+      "imports": [
+        "pathlib",
+        "collections",
+        "json",
+        "cv2",
+        "numpy",
+        "kinematics_runtime",
+        "onnxruntime",
+        "rgb_outline"
+      ],
+      "no_simulator_imports": true
+    },
+    "rgb_outline.py": {
+      "imports": [
+        "cv2",
+        "numpy",
+        "scipy.optimize"
+      ],
+      "no_simulator_imports": true
+    },
+    "kinematics_runtime.py": {
+      "imports": [
+        "pathlib",
+        "json",
+        "numpy"
+      ],
+      "no_simulator_imports": true
+    },
+    "onnx_runtime.py": {
+      "imports": [
+        "pathlib",
+        "numpy",
+        "onnxruntime",
+        "rgb_sensor"
+      ],
+      "no_simulator_imports": true
+    }
+  },
+  "method": "Fix raw RGB, encoders, control clock and known commands; vary hidden ball pose/velocity. Compare both features and fixed ONNX outputs. Truth remains allowed in rewards/evaluation only.",
+  "source_sha256": {
+    "vision_env.py": "b3b9d7713738fb8ce3f70dc65ae0714cbe1c1091f9e29e554a9552dcbcbc7025",
+    "rgb_sensor.py": "db8510d2a346a1e43a60e11a689602ddfd0c16af6da5e4824d7d4409e1899c61",
+    "onnx_runtime.py": "7c34651bdc575e0a619ece73b13ecdf5ddee0e7383745a50e685a464923d3857"
+  }
+}

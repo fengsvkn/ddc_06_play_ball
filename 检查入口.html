@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剑玉 S600 本地工程检查</title>
+<style>
+body{background:#101924;color:#e4edf5;font:16px/1.6 system-ui,sans-serif;max-width:1120px;margin:auto;padding:32px}a{color:#75ccff}h1{font-size:30px}h2{font-size:21px}section{background:#192838;padding:20px;border-radius:12px;margin:18px 0}video{width:100%;background:#050a10;border-radius:8px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chain{font-size:18px;color:#9df1cd}code{background:#23354b;padding:3px 6px}p{margin:8px 0}@media(max-width:750px){.cols{grid-template-columns:1fr}}
+</style>
+<h1>剑玉 S600 · 本地视觉推理工程</h1>
+<p>2026-12-06 · RGB 640×480＋六轴编码器 · 小杯朝上 · CAN7保持</p>
+<section><p class="chain">YOLO关键点 → 去畸变与时间同步 → 卡尔曼轨迹 → 33维ONNX → IK → Ruckig参考</p>
+<p>本地版输出轨迹与日志。此次没有部署板子或启动真实电机；新视觉链路接球能力尚待独立闭环验收。</p>
+<p><a href="README.md">工程README</a> · <a href="docs/接口与坐标.md">接口与坐标</a> · <a href="docs/S600部署说明.md">S600接入</a> · <a href="validation/本次验收.md">本次验收</a></p>
+<p>双击 <a href="本地检查.cmd">本地检查.cmd</a>，或 <code>python run.py check</code> / <code>python run.py replay</code>。</p></section>
+<div class="cols"><section><h2>新链路：历史像素＋编码器回放</h2><video controls preload="metadata" src="validation/historical_pixels_replay/trajectory.mp4"></video>
+<p>旧RGB检测器的真实仿真图像观测，经新KF和策略生成参考；这是开环回放，不是新闭环成功录像。</p><a href="validation/historical_pixels_replay/report.json">回放报告</a></section>
+<section><h2>原视觉策略：失败到成功</h2><video controls preload="metadata" src="validation/historical/videos/vision_final_trials.mp4"></video>
+<p>原观测链路的完整仿真试验，两个失败后成功并保持1秒。原名义32/32成功率不能转移到新YOLO＋KF链路。</p></section></div>
+<section><h2>可检查材料</h2>
+<p><a href="validation/synthetic_replay/trajectory.mp4">合成摆球轨迹演示</a> · <a href="validation/simulator_planner_parity.json">120步仿真参考等价核验</a> · <a href="models/identities.json">模型SHA</a> · <a href="configs/runtime.json">运行配置</a> · <a href="docs/工程记录.md">工程记录</a></p>
+<p>默认模型仅输出三维末端位移增量。200Hz六轴参考保留训练的速度、加速度和jerk约束；接近杯口的状态估计不作为接球成功证据。</p></section>
+</html>

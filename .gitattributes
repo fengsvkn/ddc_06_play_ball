@@ -1,0 +1,2 @@
+# Keep delivered bytes unchanged so SHA256 manifests work on every platform.
+* -text

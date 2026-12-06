@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="kendama_robot_kinematics_only">
+  <compiler angle="radian" inertiafromgeom="false" autolimits="true" />
+  <option timestep=".0005" />
+  <worldbody>
+    <body name="base_link" pos="0 0 .2">
+      <inertial pos="0 0.001552 0.022758" mass="0.959" fullinertia="0.001918 0.001122 0.002212 0 0 0" />
+      <body name="link1" pos="0 0 0" euler="0 0 0">
+        <inertial pos="0.02 -0.002 0.109" mass="0.496" fullinertia="0.000349 0.000356 0.000267 0 0 0" />
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-2.824 2.824" damping=".15" armature=".002" />
+        <body name="link2" pos="0.024 0 0.117" euler="0 0 0">
+          <inertial pos="-0.19164 -0.001145 -5.7E-05" mass="0.774" fullinertia="0.00037 0.006613 0.006701 0 0 0" />
+          <joint name="joint2" type="hinge" axis="0 1 0" range="-0.209 3.508" damping=".15" armature=".002" />
+          <body name="link3" pos="-0.265 0 0" euler="0 0 0">
+            <inertial pos="0.17632 -0.001549 0.054649" mass="0.67366" fullinertia="0.000494 0.007196 0.00709 0 0.000806 0" />
+            <joint name="joint3" type="hinge" axis="0 1 0" range="-3.193 0" damping=".15" armature=".002" />
+            <body name="link4" pos="0.265 0 0.062" euler="0 0 0">
+              <inertial pos="0.064717 0 0.047271" mass="0.45575" fullinertia="0.000449 0.000662 0.000513 0 0.000246 0" />
+              <joint name="joint4" type="hinge" axis="0 1 0" range="-1.710 1.710" damping=".15" armature=".002" />
+              <body name="link5" pos="0.078 0 -0.00295" euler="0 0 0">
+                <inertial pos="0.002443 0 0.002098" mass="0.37166" fullinertia="0.000176 0.00017 0.000147 -5.299e-11 4e-06 -5.3273e-08" />
+                <joint name="joint5" type="hinge" axis="0 0 1" range="-1.710 1.710" damping=".15" armature=".002" />
+                <body name="gripper_base" pos="0.0255 0 0" euler="0 0 0">
+                  <inertial pos="0.034107324531 5.67998112051e-05 -4.08182916392e-05" mass="0.331905990971" fullinertia="0.00014524050812 0.000156033418875 0.000147118996832 3.3083663583e-07 1.11259846868e-07 1.90960352472e-07" />
+                  <joint name="joint6" type="hinge" axis="1 0 0" range="-2.856 2.856" damping=".15" armature=".002" />
+                  <body name="kendama_link" pos="0.0606 0 0" euler="1.5707963267948966 0 0">
+                    <inertial pos="0.159263757418 -0.00151289588999 9.3799742223e-06" mass="0.2223499697" fullinertia="0.00027580374260809354 0.0010036283486272385 0.0012117250130520816 1.3040264751225321e-05 4.607939453092012e-08 -3.155973453396304e-09" />
+                    <site name="cup_target" pos="0.198 0.0750290025832 0" quat="0.707106781187 -0.707106781187 0 0" size=".003" rgba="0 1 0 0" />
+                    <site name="cup_bottom" pos="0.198 0.046 0" size=".002" rgba="0 1 0 0" />
+                    <site name="string_anchor" pos="0.198 0 0.02" size=".001" rgba=".2 .2 .2 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

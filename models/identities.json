@@ -1,0 +1,39 @@
+{
+  "assets": {
+    "models/model.hbm": {
+      "sha256": "509615e14e640ab54b4b5dd3b1b48e3de57d69e39a07961ac3eba8a5b39c4dae",
+      "bytes": 5714048
+    },
+    "models/vision_policy.onnx": {
+      "sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64",
+      "bytes": 17596
+    },
+    "models/vision_policy_params.npy": {
+      "sha256": "ed62ac45366c7cd0bc7b5bca6140c549d8d4079d2bb342c2395c94fbf529a1dd",
+      "bytes": 256
+    },
+    "models/vision_student_params.npy": {
+      "sha256": "ce7d3dd8e99d0ccc058fde95c885d61169aae460cb8ee8934ed5d24a6e412b19",
+      "bytes": 168
+    }
+  },
+  "visual_policy_kind": "trajectory_rgb_residual",
+  "class_mapping": {
+    "0": "ball",
+    "1": "cup_target"
+  },
+  "hbm_target": "nash-p / S600",
+  "hbm_outputs": [
+    "output0",
+    "517",
+    "525",
+    "539",
+    "547",
+    "555",
+    "569",
+    "577",
+    "585"
+  ],
+  "source_zip_sha256": "007d897f58265baa1e2e1f3e6801cedc436b4b4dae4314a7cad33d02023b3ca2",
+  "new_pipeline_closed_loop_validated": false
+}

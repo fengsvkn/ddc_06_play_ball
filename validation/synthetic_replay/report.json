@@ -1,0 +1,42 @@
+{
+  "input": "synthetic_swing.jsonl",
+  "started": true,
+  "status_counts": {
+    "warming_up": 3,
+    "ready": 3,
+    "active": 145
+  },
+  "last_status": "active",
+  "timings_ms": {
+    "p50": 0.5650999955832958,
+    "p95": 0.7674000080442056
+  },
+  "references": 580,
+  "catch_success": null,
+  "actuation": false,
+  "validation_scope": "Open-loop recorded/synthetic measurement replay, not a new closed-loop simulation or real catch test",
+  "peak_reference_velocity_rad_s": [
+    0.576,
+    1.3749749275902994,
+    1.65599869717223,
+    1.4188545492218774,
+    0.576,
+    4.851529149635353e-05
+  ],
+  "peak_reference_acceleration_rad_s2": [
+    4.594507015841838,
+    9.189014031683676,
+    11.486267539604595,
+    13.783521047525515,
+    4.594507015841838,
+    0.03395276275588552
+  ],
+  "peak_reference_sample_step_rad": [
+    0.0028800000000000076,
+    0.006873213610645523,
+    0.00827831748438812,
+    0.007090071154361111,
+    0.0028800000000000076,
+    2.425764574817676e-07
+  ]
+}

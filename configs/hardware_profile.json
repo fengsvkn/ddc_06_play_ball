@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "scope": "Captured replay SDK behavior; physical dynamics not fully identified",
+  "hardware_dynamics_validated": false,
+  "motor_signs": [
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1
+  ],
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6"
+  ],
+  "geometry": [
+    {
+      "joint": "joint1",
+      "origin": {
+        "xyz": "0 0 0",
+        "rpy": "0 0 0"
+      },
+      "axis": "0 0 1"
+    },
+    {
+      "joint": "joint2",
+      "origin": {
+        "xyz": "0.024 0 0.117",
+        "rpy": "0 0 0"
+      },
+      "axis": "0 1 0"
+    },
+    {
+      "joint": "joint3",
+      "origin": {
+        "xyz": "-0.265 0 0",
+        "rpy": "0 0 0"
+      },
+      "axis": "0 1 0"
+    },
+    {
+      "joint": "joint4",
+      "origin": {
+        "xyz": "0.265 0 0.062",
+        "rpy": "0 0 0"
+      },
+      "axis": "0 1 0"
+    },
+    {
+      "joint": "joint5",
+      "origin": {
+        "xyz": "0.078 0 -0.00295",
+        "rpy": "0 0 0"
+      },
+      "axis": "0 0 1"
+    },
+    {
+      "joint": "joint6",
+      "origin": {
+        "xyz": "0.0255 0 0",
+        "rpy": "0 0 0"
+      },
+      "axis": "1 0 0"
+    }
+  ],
+  "physical_cad_joint_limits_rad": [
+    [
+      -2.824,
+      2.824
+    ],
+    [
+      -0.209,
+      3.508
+    ],
+    [
+      -3.193,
+      0.0
+    ],
+    [
+      -1.71,
+      1.71
+    ],
+    [
+      -1.71,
+      1.71
+    ],
+    [
+      -2.856,
+      2.856
+    ]
+  ],
+  "sdk_joint_limits_rad": [
+    [
+      -2.824,
+      2.824
+    ],
+    [
+      -0.366,
+      3.508
+    ],
+    [
+      -3.193,
+      0.0
+    ],
+    [
+      -1.71,
+      1.71
+    ],
+    [
+      -1.71,
+      1.71
+    ],
+    [
+      -2.856,
+      2.856
+    ]
+  ],
+  "requested_kp": [
+    200.0,
+    223.82329091160943,
+    158.75090585445616,
+    62.92015981288645,
+    45.0,
+    45.0
+  ],
+  "requested_kd": [
+    5.0,
+    5.0,
+    5.0,
+    3.5,
+    2.0,
+    2.0
+  ],
+  "sdk_encode_pmax_rad": [
+    12.5,
+    12.5,
+    12.5,
+    12.5,
+    12.5,
+    12.5
+  ],
+  "sdk_encode_vmax_rad_s": [
+    8,
+    8,
+    8,
+    30,
+    30,
+    30
+  ],
+  "sdk_encode_tmax_nm": [
+    28,
+    28,
+    28,
+    10,
+    10,
+    10
+  ],
+  "device_pmax_rad": [
+    12.5,
+    12.5,
+    12.5,
+    12.5,
+    12.5,
+    12.5
+  ],
+  "device_vmax_rad_s": [
+    10.0,
+    10.0,
+    10.0,
+    30.0,
+    30.0,
+    30.0
+  ],
+  "device_tmax_nm": [
+    28.0,
+    28.0,
+    28.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "control_modes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "gear_ratio_register": [
+    40.0,
+    40.0,
+    40.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "feedforward": {
+    "kp": [
+      200.0,
+      223.82329091160943,
+      158.75090585445616,
+      62.92015981288645,
+      45.0,
+      45.0
+    ],
+    "kd": [
+      5.0,
+      5.0,
+      5.0,
+      3.5,
+      2.0,
+      2.0
+    ],
+    "enable_gravity_compensation": true,
+    "enable_coriolis_compensation": false,
+    "enable_inertia_compensation": false,
+    "feedforward_tau_limits": [
+      27.0,
+      27.0,
+      27.0,
+      7.0,
+      12.5,
+      12.5
+    ],
+    "gravity_comp_scale": 1.05
+  },
+  "kinematics": {
+    "tool": {
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "payload": {
+      "mass": 0,
+      "com": [
+        0.072,
+        0,
+        0.082
+      ]
+    },
+    "mounting": {
+      "mode": "upright"
+    }
+  },
+  "sdk_feedforward_state": "desired_q_before_packet_quantization",
+  "can_target_period_s": 0.005,
+  "actuation_delay_s": 0.005,
+  "delay_status": "unidentified assumption; sweep 0/5/10/20ms",
+  "packet_bits": {
+    "q": 16,
+    "v": 12,
+    "kp": 12,
+    "kd": 12,
+    "tau": 12
+  },
+  "fixed_joint7": {
+    "urdf_angle_deg": -6.677,
+    "recorded_motor_angle_rad": 0.033443331718444824,
+    "source": "user-confirmed reference; this probe does not redefine zero"
+  },
+  "ball": {
+    "mass_kg": 0.03,
+    "radius_m": 0.03,
+    "source": "user-provided nominal"
+  },
+  "rope": {
+    "length_m": 0.25,
+    "elastic": false,
+    "source": "selected kendama_60mm nominal"
+  },
+  "unknowns": {
+    "tool_mass_kg": 0.2223499697,
+    "retained_motor_mass_kg": 0.331905990971,
+    "tool_mass_status": "PLA density estimate, not weighed",
+    "robot_mass_inertia_status": "CAD; unverified on the assembled arm",
+    "joint_damping_Nm_s_rad": [
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15
+    ],
+    "armature_kg_m2": [
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002
+    ],
+    "friction_armature_status": "historical assumptions, not identified",
+    "joint_zero_status": "current SDK sign map; independent metrology incomplete",
+    "joint7_geometry_status": "installation geometry kept from previous model; reference angle is confirmed, transform not measured",
+    "camera_status": "existing calibrated view retained, 640x480; no camera recalibration in this task"
+  },
+  "effective_kp": [
+    200.0,
+    223.80952380952382,
+    158.73015873015873,
+    62.88156288156288,
+    44.93284493284493,
+    44.93284493284493
+  ],
+  "effective_kd": [
+    5.0,
+    5.0,
+    5.0,
+    3.4993894993894994,
+    2.0,
+    2.0
+  ]
+}

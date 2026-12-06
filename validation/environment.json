@@ -1,0 +1,24 @@
+{
+  "recorded_at_asia_shanghai": "2026-12-06T11:50:08.832169+08:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "interpreter": "C:\\Users\\fengc\\Documents\\Codex\\2026-11-22\\m\\outputs\\kendama_60mm\\.venv\\Scripts\\python.exe",
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "2.2.6",
+    "opencv": "4.13.0",
+    "onnxruntime": "1.30.0",
+    "mujoco": "4.0.1",
+    "ruckig": "0.12.2",
+    "pytest": "7.4.4"
+  },
+  "ruckig_loaded_from": "C:\\Users\\fengc\\Documents\\Codex\\2026-12-05\\c-users-fengc-desktop-urdf\\work\\s600_inference_deps\\ruckig.cp312-win_amd64.pyd",
+  "onnx_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "inference_provider": "CPUExecutionProvider",
+  "board_environment_verified": false,
+  "timing_scope": "Local tick() only; excludes detection, observation preprocessing, CAN, HTTP, I/O",
+  "runtime_dependency_source": "Installed Python packages; Ruckig pip-installed into work/s600_inference_deps; no original-project vendor imports"
+}

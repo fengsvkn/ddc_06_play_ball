@@ -1,0 +1,16 @@
+{
+  "input": "real_ball_missing.jsonl",
+  "started": false,
+  "status_counts": {
+    "warming_up": 20
+  },
+  "last_status": "warming_up",
+  "timings_ms": {
+    "p50": 0.0010000003385357559,
+    "p95": 0.0022050022380426526
+  },
+  "references": 0,
+  "catch_success": null,
+  "actuation": false,
+  "validation_scope": "Open-loop recorded/synthetic measurement replay, not a new closed-loop simulation or real catch test"
+}

@@ -1,0 +1,192 @@
+{
+  "project": "kendama-s600-inference",
+  "version": "0.1.0",
+  "date_asia_shanghai": "2026-12-06",
+  "models": {
+    "models/model.hbm": {
+      "sha256": "509615e14e640ab54b4b5dd3b1b48e3de57d69e39a07961ac3eba8a5b39c4dae",
+      "bytes": 5714048
+    },
+    "models/vision_policy.onnx": {
+      "sha256": "b66eb9185673527b940cd098dcb5fdddb77a15f72acbbab9558ef47530518e64",
+      "bytes": 17596
+    },
+    "models/vision_policy_params.npy": {
+      "sha256": "ed62ac45366c7cd0bc7b5bca6140c549d8d4079d2bb342c2395c94fbf529a1dd",
+      "bytes": 256
+    },
+    "models/vision_student_params.npy": {
+      "sha256": "ce7d3dd8e99d0ccc058fde95c885d61169aae460cb8ee8934ed5d24a6e412b19",
+      "bytes": 168
+    }
+  },
+  "configs": {
+    "configs/calibration.json": {
+      "bytes": 2754,
+      "sha256": "13ebda3f94ca44a6fd9dcc7ecda98636bd14cd5a0949321f1a20291148016bbe"
+    },
+    "configs/control.json": {
+      "bytes": 1748,
+      "sha256": "4c1fb1da174328c0e3bda8f9ceee92bab1660eada5160a4300c6a7515b57bd90"
+    },
+    "configs/hardware_profile.json": {
+      "bytes": 5524,
+      "sha256": "a3829967454628348f44bba150932dc7394805af23016e0a718a58786c136ca6"
+    },
+    "configs/kinematics.json": {
+      "bytes": 2848,
+      "sha256": "00458b5804dca69a844bb83cbcc25f445e82019b69f3238169cd041c945f0263"
+    },
+    "configs/robot_kinematics.xml": {
+      "bytes": 3158,
+      "sha256": "4c7cd34bb20a89bf000acb5f04d162190eb317ec1c34f7f5823722c1ec101086"
+    },
+    "configs/runtime.json": {
+      "bytes": 901,
+      "sha256": "2c312dede0bf15f7640bc6401c5259d36d02b0cb0ccdb86daeac25d37a136ffb"
+    }
+  },
+  "tests": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "simulator_planner_parity": {
+    "steps": 120,
+    "pass": true,
+    "max_absolute_error": {
+      "ik_goal_rad": 0.0,
+      "reference_end_q_rad": 0.0,
+      "reference_end_dq_rad_s": 0.0,
+      "reference_end_ddq_rad_s2": 0.0,
+      "cup_position_m": 0.0,
+      "cup_rotation": 0.0,
+      "cup_jacobian": 0.0
+    }
+  },
+  "open_loop_replays": {
+    "synthetic_replay": {
+      "input": "synthetic_swing.jsonl",
+      "started": true,
+      "status_counts": {
+        "warming_up": 3,
+        "ready": 3,
+        "active": 145
+      },
+      "last_status": "active",
+      "timings_ms": {
+        "p50": 0.5650999955832958,
+        "p95": 0.7674000080442056
+      },
+      "references": 580,
+      "catch_success": null,
+      "actuation": false,
+      "validation_scope": "Open-loop recorded/synthetic measurement replay, not a new closed-loop simulation or real catch test",
+      "peak_reference_velocity_rad_s": [
+        0.576,
+        1.3749749275902994,
+        1.65599869717223,
+        1.4188545492218774,
+        0.576,
+        4.851529149635353e-05
+      ],
+      "peak_reference_acceleration_rad_s2": [
+        4.594507015841838,
+        9.189014031683676,
+        11.486267539604595,
+        13.783521047525515,
+        4.594507015841838,
+        0.03395276275588552
+      ],
+      "peak_reference_sample_step_rad": [
+        0.0028800000000000076,
+        0.006873213610645523,
+        0.00827831748438812,
+        0.007090071154361111,
+        0.0028800000000000076,
+        2.425764574817676e-07
+      ]
+    },
+    "historical_pixels_replay": {
+      "input": "historical_pixels.jsonl",
+      "started": true,
+      "status_counts": {
+        "warming_up": 8,
+        "active": 157
+      },
+      "last_status": "active",
+      "timings_ms": {
+        "p50": 0.5426999996416271,
+        "p95": 0.7150000019464642
+      },
+      "references": 628,
+      "catch_success": null,
+      "actuation": false,
+      "validation_scope": "Open-loop recorded/synthetic measurement replay, not a new closed-loop simulation or real catch test",
+      "peak_reference_velocity_rad_s": [
+        0.5759460715017926,
+        1.3749749275902994,
+        1.65599869717223,
+        1.4188545492218774,
+        0.5759864755713601,
+        0.00012525742766353762
+      ],
+      "peak_reference_acceleration_rad_s2": [
+        4.594507015841838,
+        9.189014031683676,
+        11.486267539604595,
+        13.783521047525515,
+        4.594507015841838,
+        0.03395276275588552
+      ],
+      "peak_reference_sample_step_rad": [
+        0.002879646171622001,
+        0.006873213610645523,
+        0.00827831748438812,
+        0.007090071154361111,
+        0.0028792428732933376,
+        6.262871383176882e-07
+      ]
+    },
+    "real_missing_ball": {
+      "input": "real_ball_missing.jsonl",
+      "started": false,
+      "status_counts": {
+        "warming_up": 20
+      },
+      "last_status": "warming_up",
+      "timings_ms": {
+        "p50": 0.0010000003385357559,
+        "p95": 0.0022050022380426526
+      },
+      "references": 0,
+      "catch_success": null,
+      "actuation": false,
+      "validation_scope": "Open-loop recorded/synthetic measurement replay, not a new closed-loop simulation or real catch test"
+    }
+  },
+  "video_preview": {
+    "file": "validation/historical_pixels_replay/preview.jpg",
+    "frames": 165,
+    "fps": 50.0,
+    "width": 960,
+    "height": 540
+  },
+  "actuation": false,
+  "board_deployed": false,
+  "new_vision_closed_loop_validated": false,
+  "visual_inputs": [
+    "RGB 640x480 keypoints",
+    "six URDF encoders",
+    "same-host monotonic clock",
+    "known geometry and command history"
+  ],
+  "monocular_assumption": "Initial anchor Y swing-plane installation prior, not measured depth",
+  "pending": [
+    "S600 aarch64 dependencies and end-to-end timing",
+    "new YOLO/KF closed-loop simulation and real catch test",
+    "exposure timestamp and encoder synchronization",
+    "SDK reference consumer and measured dynamics"
+  ]
+}

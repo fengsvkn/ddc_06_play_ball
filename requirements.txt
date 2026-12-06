@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+opencv-python-headless>=4.8,<5
+onnxruntime>=1.18,<2
+ruckig==0.12.2
+mujoco==4.0.1

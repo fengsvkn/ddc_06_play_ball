@@ -1,0 +1,198 @@
+{
+  "pass": true,
+  "compiled_python_files": [
+    "run.py",
+    "scripts/make_examples.py",
+    "scripts/verify_manifest.py",
+    "src/kendama/__init__.py",
+    "src/kendama/cli.py",
+    "src/kendama/config.py",
+    "src/kendama/contracts.py",
+    "src/kendama/kalman.py",
+    "src/kendama/kinematics.py",
+    "src/kendama/pipeline.py",
+    "src/kendama/planner.py",
+    "src/kendama/policy.py",
+    "src/kendama/ports/__init__.py",
+    "src/kendama/ports/can_reader.py",
+    "src/kendama/ports/hbm_detector.py",
+    "src/kendama/ports/http_yolo.py",
+    "src/kendama/ports/yolo_decode.py",
+    "src/kendama/tracking.py",
+    "src/kendama/visualization.py",
+    "tests/conftest.py",
+    "tests/test_contracts.py",
+    "tests/test_policy_planner.py",
+    "tests/test_tracking.py"
+  ],
+  "checked_document_links": [
+    {
+      "from": "docs/工程记录.md",
+      "target": "../validation/本次验收.md",
+      "exists": true
+    },
+    {
+      "from": "docs/工程记录.md",
+      "target": "S600部署说明.md",
+      "exists": true
+    },
+    {
+      "from": "README.md",
+      "target": "docs/接口与坐标.md",
+      "exists": true
+    },
+    {
+      "from": "README.md",
+      "target": "docs/S600部署说明.md",
+      "exists": true
+    },
+    {
+      "from": "README.md",
+      "target": "validation/本次验收.md",
+      "exists": true
+    },
+    {
+      "from": "README.md",
+      "target": "docs/工程记录.md",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "tests.xml",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "simulator_planner_parity.json",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "synthetic_replay/report.json",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "historical_pixels_replay/report.json",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "real_missing_ball/report.json",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "environment.json",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "../configs/control.json",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "analytic_backend_comparison.json",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "historical_pixels_replay/trajectory.mp4",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "historical/videos/vision_final_trials.mp4",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "historical/videos/global_final_trials.mp4",
+      "exists": true
+    },
+    {
+      "from": "validation/本次验收.md",
+      "target": "../docs/策略来源与验证范围.md",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "README.md",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "docs/接口与坐标.md",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "docs/S600部署说明.md",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "validation/本次验收.md",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "本地检查.cmd",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "validation/historical_pixels_replay/trajectory.mp4",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "validation/historical_pixels_replay/report.json",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "validation/historical/videos/vision_final_trials.mp4",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "validation/synthetic_replay/trajectory.mp4",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "validation/simulator_planner_parity.json",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "models/identities.json",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "configs/runtime.json",
+      "exists": true
+    },
+    {
+      "from": "检查入口.html",
+      "target": "docs/工程记录.md",
+      "exists": true
+    }
+  ],
+  "robot_joints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6"
+  ],
+  "robot_xml_has_ball_rope_freejoint_tendon_or_actuator": false,
+  "source_has_old_absolute_paths_password_or_forbidden_step_and_motor_calls": false,
+  "motor_sender_review": "Only CAN port is register80 read request 0x33 to CAN1..6; no enable/MIT/position sender",
+  "failures": [],
+  "actuation": false
+}
