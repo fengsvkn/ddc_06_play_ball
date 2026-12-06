@@ -271,7 +271,10 @@
   "fixed_joint7": {
     "urdf_angle_deg": -6.677,
     "recorded_motor_angle_rad": 0.033443331718444824,
-    "source": "user-confirmed reference; this probe does not redefine zero"
+    "source": "historical user-confirmed reference; not used as the startup or holding target",
+    "initialization": {
+      "mode": "capture_current"
+    }
   },
   "ball": {
     "mass_kg": 0.03,

@@ -6,6 +6,7 @@ import numpy as np
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from kendama.async_log import AsyncTextLog
+from kendama.motor7 import current_motor7_hold_type
 
 def bounded_vector(x,lo,hi):
     x=np.asarray(x,float)
@@ -42,11 +43,6 @@ def resume_from_hold(queue,message,current,phase,fault):
     if np.max(abs(expected-current))>.035:raise ValueError('Resume pose differs from held reference')
     queue.items.clear();queue.last_deadline=-math.inf
 
-def can7_startup_target(current,target):
-    if not math.isfinite(current) or not math.isfinite(target) or abs(current-target)>.06:
-        raise RuntimeError('CAN7 installation differs by more than startup return range')
-    return float(target)
-
 class MotorFeedback:
     """Observe actual STATE packets independently of the native SDK."""
     def __init__(self,interface):
@@ -76,11 +72,12 @@ def main():
     import startouchclass
     arm=None;hold7=None;server=None;client=None;feedback=None;stop=threading.Event()
     signal.signal(signal.SIGINT,lambda *a:stop.set());signal.signal(signal.SIGTERM,lambda *a:stop.set())
-    current=np.zeros(6);velocity=np.zeros(6);last_command=-math.inf;phase='waiting';fault=None;queue=None
+    current=np.zeros(6);velocity=np.zeros(6);last_command=-math.inf;phase='waiting';fault=None;queue=None;fixed7=None
     def status(**extra):
         state=dict(pid=os.getpid(),actuation=args.actuate,phase=phase,error=fault,time=time.monotonic(),
                    config_sha256=hashlib.sha256(Path(args.config).read_bytes()).hexdigest(),
-                   last_sequence=None if queue is None else queue.sequence,**extra)
+                   last_sequence=None if queue is None else queue.sequence,can7_target_rad=fixed7,
+                   can7_hold_mode='capture_current' if args.actuate else 'untouched',**extra)
         tmp=out/'status.tmp';tmp.write_text(json.dumps(state));tmp.replace(out/'status.json');print(json.dumps(state),flush=True)
     os.chdir(c['sdk_workdir'])
     if hashlib.sha256(Path(c['native_library']).read_bytes()).hexdigest()!=c['native_sha256']:raise RuntimeError('SDK library changed')
@@ -99,14 +96,13 @@ def main():
         from raw_motor7_hold import RawMotor7Hold,mit_position_packet
         assert_idle();reader=MotorReader()
         try:
-            current=np.asarray(reader.joints()['q_urdf_rad']);raw7=reader.read(7,80);limits=[]
+            current=np.asarray(reader.joints()['q_urdf_rad']);limits=[]
             for i in range(1,8):
                 if reader.read(i,10)!=1:raise RuntimeError('All motors must already be MIT; no automatic mode changes')
                 limits.append([reader.read(i,r) for r in [21,22,23]])
         finally:reader.close()
         expected=np.column_stack([c['device_pmax'],c['device_vmax'],c['device_tmax']])
         if not np.allclose(np.asarray(limits)[:6],expected,rtol=0,atol=1e-6):raise RuntimeError('Device encoding ranges changed')
-        fixed7=can7_startup_target(raw7,c['can7_fixed_rad'])
         bounded_vector(current,np.array(c['joint_limits'])[:,0]-.01,np.array(c['joint_limits'])[:,1]+.01)
         sock=socket.socket(socket.AF_CAN,socket.SOCK_RAW,socket.CAN_RAW);sock.bind((c['can_interface'],))
         try:
@@ -114,29 +110,18 @@ def main():
                 b=mit_position_packet(current[i]*c['signs'][i],*limits[i],kp=c['kp'][i],kd=c['kd'][i])
                 sock.send(struct.pack('=IB3x8s',i+1,8,b))
         finally:sock.close()
-        # CAN7 register checks and independent receiver precede six-axis enable.
-        hold7=RawMotor7Hold(c['can_interface'],angle=raw7,tolerance=.015)
-        hold7.packet=mit_position_packet(hold7.target,hold7.pmax,hold7.vmax,hold7.tmax,kp=20.,kd=1.5)
+        # Capture CAN7 where the operator placed it; never command an installation angle.
+        CurrentMotor7Hold=current_motor7_hold_type(RawMotor7Hold,mit_position_packet)
+        hold7=CurrentMotor7Hold(c['can_interface'])
         feedback=MotorFeedback(c['can_interface'])
         try:
             arm=startouchclass.SingleArm(can_interface_=c['can_interface'],gripper=False,enable_fd_=False)
-            hold7.start();time.sleep(.2);feedback.check()
+            hold7.start();fixed7=float(hold7.target);time.sleep(.2);feedback.check()
             loaded=[line for line in Path('/proc/self/maps').read_text().splitlines() if 'libstartouch.so' in line]
             if not loaded or not all(str(Path(c['native_library'])) in line for line in loaded):raise RuntimeError('Wrong SDK loaded library')
-            if abs(raw7-fixed7)>.002:
-                alignment={'can7_startup_return':{'from_rad':raw7,'to_rad':fixed7,'duration_s':2.}}
-                (out/'startup_alignment.json').write_text(json.dumps(alignment));print(json.dumps(alignment),flush=True)
-                begin7=time.monotonic();tick7=begin7
-                while True:
-                    u=min(1.,(time.monotonic()-begin7)/2.)
-                    hold7.target=raw7+(fixed7-raw7)*(3*u*u-2*u*u*u)
-                    hold7.packet=mit_position_packet(hold7.target,hold7.pmax,hold7.vmax,hold7.tmax,kp=20.,kd=1.5)
-                    feedback.check();hold7.tick();arm.set_joint_raw(current.tolist(),[0]*6)
-                    if u>=1:break
-                    tick7+=.005;time.sleep(max(0,tick7-time.monotonic()))
-            hold7.target=fixed7
-            hold7.packet=mit_position_packet(fixed7,hold7.pmax,hold7.vmax,hold7.tmax,kp=20.,kd=1.5)
-            if abs(getattr(hold7,'measured_angle',raw7)-fixed7)>.015:raise RuntimeError('CAN7 did not reach fixed angle')
+            (out/'can7_hold.json').write_text(json.dumps({'mode':'capture_current',
+                'target_rad':fixed7,'kp':20.,'kd':1.5,'installation_angle_compared':False,
+                'automatic_rotation':False}))
         except BaseException:
             if arm:arm.cleanup()
             hold7.close();feedback.close();server.close();path.unlink();raise

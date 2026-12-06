@@ -1,0 +1,21 @@
+{
+  "version": "0.2.4",
+  "date_asia_shanghai": "2026-12-06",
+  "repository": "https://github.com/fengsvkn/ddc_06_play_ball",
+  "branch": "main",
+  "baseline_commit": "cc4d59639574f8061e7b3c553599afdef35e618b",
+  "user_authorized_publication": true,
+  "local_tests": {
+    "passed": 72,
+    "failed": 0,
+    "output": "72 passed in 0.78s"
+  },
+  "runtime_code_changed_during_publication": false,
+  "hardware_commands_sent": false,
+  "user_clarification": "joint6 startup return is allowed; CAN7 captures current position",
+  "model_weights_changed": false,
+  "catch_success_verified": false,
+  "model_check": "passed",
+  "manifest_check": "passed",
+  "publication_identity": "Recorded in companion delivery JSON and Git history after push"
+}

@@ -28,11 +28,6 @@ def test_unmeasured_or_swinging_ball_cannot_start_retry():
     assert not initial_ball_settled(dict(state,velocity=np.array([1.,0,0])),anchor,.25)
     assert not initial_ball_settled(dict(state,position=anchor),anchor,.25)
 
-def test_can7_startup_return_preserves_calibrated_target():
-    assert bridge.can7_startup_target(.00355,.03344)==.03344
-    for origin in [.3,float('nan')]:
-        with pytest.raises(RuntimeError):bridge.can7_startup_target(origin,.03344)
-
 def test_measured_settling_tolerates_pixel_jitter_but_rejects_real_swing_and_gaps():
     anchor=np.array([.4,0,.8]);center=anchor+[0,0,-.28];ts=np.linspace(9.4,10.,31)
     history=[{'t':float(t),'valid':True,'position_m':(center+[.006*np.sin(i*2),0,0]).tolist()} for i,t in enumerate(ts)]

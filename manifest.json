@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "kendama-s600-inference",
-  "version": "0.2.2",
+  "version": "0.2.4",
   "date_asia_shanghai": "2026-12-06",
   "exclusions": [
     ".git",
@@ -22,12 +22,12 @@
       "sha256": "d4a8ed68c29544ccbc0d7f02547f26ed56d7539db760d918c0eede9edcd630eb"
     },
     "CHANGELOG.md": {
-      "bytes": 992,
-      "sha256": "c0aa84531545999846c72cd4c77a393c6511fc0b78857510ec7907bc09c84f24"
+      "bytes": 1805,
+      "sha256": "9c546aae3875e524392b21f114b17a258c98e42118df0f9fabd31ec03555e03a"
     },
     "README.md": {
-      "bytes": 6074,
-      "sha256": "5a88c0240fab305f84b01e66170b7a9c5a3bbd55b7d80b09486e10952fbb83c4"
+      "bytes": 6286,
+      "sha256": "6b34aef6629c8e3e84f4859bafb0638405942fbb51c6d680e9d3727f2e94d1c7"
     },
     "board/live_inference_view.py": {
       "bytes": 4310,
@@ -42,8 +42,8 @@
       "sha256": "e6c6688c0b53c1d29849a437e9fff12f65e22ad25392838762a68d0c1edc22d1"
     },
     "board/sdk_bridge.py": {
-      "bytes": 15453,
-      "sha256": "cd346a905a62c3e727f11473fba5d7b1cfbf13f5babff48d25393f6f7d650359"
+      "bytes": 14478,
+      "sha256": "8bc9a9f9961ad9e28ace6a2864474a7e7875831c59946bd67e90bb72ee9d3c8a"
     },
     "board/start_vision.py": {
       "bytes": 7478,
@@ -78,8 +78,8 @@
       "sha256": "b148d26e55050c30047571268662ca7de15e60fe9fd117f1dae397b0691b5f2e"
     },
     "configs/hardware_profile.json": {
-      "bytes": 5524,
-      "sha256": "a3829967454628348f44bba150932dc7394805af23016e0a718a58786c136ca6"
+      "bytes": 5609,
+      "sha256": "ca52874b86e3a2f994f5f03261cab82d3fd58f1e4110c274909da1c1f4474b88"
     },
     "configs/kinematics.json": {
       "bytes": 2848,
@@ -106,20 +106,20 @@
       "sha256": "6d8f1507c9dcbff874538e9ab604cdc6adf92b00f61ff13aff2395816567cd15"
     },
     "docs/工程记录.md": {
-      "bytes": 12724,
-      "sha256": "b5777aeeeccb609f5b2bf4bb186b49b96aa32bf71f917f1d3ba63ea918247428"
+      "bytes": 18011,
+      "sha256": "25c7e57bba80903eaf3a7a494081520bf8f646a67de36d48380a7e6c4751f3d1"
     },
     "docs/当前策略.md": {
-      "bytes": 6643,
-      "sha256": "1d9695297c7b7752b720395329f9ed039fc215fa6e287358cf0a6a423dcfe414"
+      "bytes": 8319,
+      "sha256": "0e4a9e69528bc7682187fbc759faa6a356852bd33ad2aa6a7e5ec9115b34c823"
     },
     "docs/接口与坐标.md": {
       "bytes": 6894,
       "sha256": "65882dd259ac31f8d9ab8c7af81be97882a49e0947cd98b431d37c996b3670e9"
     },
     "docs/推理脚本使用.md": {
-      "bytes": 6110,
-      "sha256": "0701bae8b64d4fee085041549ad4a68763b68ffbdc70ac8bf208112bc1998b33"
+      "bytes": 6324,
+      "sha256": "053e4559321b74c66fc0178afd913f822e6b6a6bd233f42e41faa564b6ffaafe"
     },
     "docs/板端真机运行.md": {
       "bytes": 4265,
@@ -183,7 +183,7 @@
     },
     "pyproject.toml": {
       "bytes": 571,
-      "sha256": "f7f1a1cdf93f8b1b4a38150c3e5ba13d6383e2d6dc47e0791da087c4cec96388"
+      "sha256": "06afcab7648337f208064f7cee11aa11e30b63be8589f0c145d8e56f47956042"
     },
     "requirements.txt": {
       "bytes": 96,
@@ -223,15 +223,15 @@
     },
     "src/kendama/__init__.py": {
       "bytes": 101,
-      "sha256": "9a8308ced70e9cc530f52a4ca9ed070be69c805356604be7d6e2703dfa0c836d"
+      "sha256": "705ee10c0858303ffc39fad63a496377be3e6e59e6a40a16467e612d772e1008"
     },
     "src/kendama/async_log.py": {
       "bytes": 1873,
       "sha256": "5c2955a25422123d046d6c470ca5ad7ad85c0a9e766bda55c95d30721a387ab6"
     },
     "src/kendama/batch_robot.py": {
-      "bytes": 13437,
-      "sha256": "0c6e2c6422ee4019c302d6d0f9b8382f33c39a62bae34e3fd22918e29e75f1ce"
+      "bytes": 13549,
+      "sha256": "d09c0dd7ab9be332f22ef77fab381ee417c4f206402fa9cddddedb59e5a5efe8"
     },
     "src/kendama/cli.py": {
       "bytes": 10132,
@@ -256,6 +256,10 @@
     "src/kendama/kinematics.py": {
       "bytes": 2954,
       "sha256": "22728fb21f06ab9b5f2da9fd5f8c9d48f2cf9c285127336d205c625f2c777b2d"
+    },
+    "src/kendama/motor7.py": {
+      "bytes": 844,
+      "sha256": "443dbc9859fb0b30ef2f9851687ca9a5447f8c66ecf06f82d732ba933c0bc859"
     },
     "src/kendama/pipeline.py": {
       "bytes": 4565,
@@ -298,8 +302,8 @@
       "sha256": "d11ee17308894e6f288b810c75cbc5edbd6e9c81415e275fbfc503e0e4f10aad"
     },
     "src/kendama/robot.py": {
-      "bytes": 10697,
-      "sha256": "831f981364daefa8919ab8be2d62e858829082afe5418d5c4dcd901aaf84a3ac"
+      "bytes": 11078,
+      "sha256": "21e1f3ac9e5276fab9eabb251b6792948bf61ef20d818b7492ed44a3e96d434e"
     },
     "src/kendama/tracking.py": {
       "bytes": 9167,
@@ -318,8 +322,8 @@
       "sha256": "35dce265ee9905e6d32e7b2886280ba6745ee90718ee46bc1c243a3e965a2bd1"
     },
     "tests/test_continuous_trials.py": {
-      "bytes": 2698,
-      "sha256": "7d4c5722bf850e932c90a9a8912a35f6c1abafc665cc86642a6ab7866bd357a7"
+      "bytes": 2456,
+      "sha256": "71e41635d8250e3f638246373735182bf0cefdcbbbf832715c7961d4c51cc0c2"
     },
     "tests/test_contracts.py": {
       "bytes": 2645,
@@ -340,6 +344,10 @@
     "tests/test_live_inputs.py": {
       "bytes": 864,
       "sha256": "1d8d7735bbf8c18e9d4c5975d68970dee899aca97e9fc44ef46ae36da1c94438"
+    },
+    "tests/test_motor7_current_hold.py": {
+      "bytes": 3519,
+      "sha256": "702d40da0e43896209e622001c369149243a10585c209a1613fafe643fcdc985"
     },
     "tests/test_optimized_image.py": {
       "bytes": 3410,
@@ -377,6 +385,14 @@
       "bytes": 99,
       "sha256": "4143be45811a4def348b19171d039d231e69accd3c5fe98990c89c41afeb01b6"
     },
+    "validation/can7_current_hold_20261206.json": {
+      "bytes": 1434,
+      "sha256": "98d13e446e29cfe1425a06f6aba7bff1bc9e10c3f8a3ce18b5590fa37f1e774f"
+    },
+    "validation/can7_startup_failure_20261206.txt": {
+      "bytes": 630,
+      "sha256": "5f72c6f37716d0a887a6aef0a5464a71a115cd545edf94c5201a7e19176978ed"
+    },
     "validation/current_strategy_20261206.json": {
       "bytes": 39470,
       "sha256": "049cd02b240f9e48b63b1c8e2c9a6e58d7bd1b7920f3c7854e7aa1aa1ee811d4"
@@ -404,6 +420,10 @@
     "validation/environment.json": {
       "bytes": 1047,
       "sha256": "08d81c2623c3d8c03d79020087068111a998cbac48d350726879702336a0b5f9"
+    },
+    "validation/github_release_v024_20261206.json": {
+      "bytes": 763,
+      "sha256": "3a4b4d6abd1b8a21cfbdbaf92a6676a67c317fb20d3c535fa92169d128df86ce"
     },
     "validation/historical/global_final_independent.json": {
       "bytes": 857943,
@@ -468,6 +488,10 @@
     "validation/historical_pixels_replay/trajectory.mp4": {
       "bytes": 999643,
       "sha256": "154ec30bf0bfd69597333b05ac7522eb5a9ad77395adcd865ff3b3db777bd462"
+    },
+    "validation/motor7_initialization_20261206.json": {
+      "bytes": 2436,
+      "sha256": "69b2f4cd078bcdf8d652b0be8b6cdd87365bf937c52cdcb010cf1f2fe71a3bdc"
     },
     "validation/optimized_package_check.json": {
       "bytes": 2733,

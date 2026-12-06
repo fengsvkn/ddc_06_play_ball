@@ -1,0 +1,44 @@
+{
+  "version": "0.2.4",
+  "date_asia_shanghai": "2026-12-06",
+  "can7_mode": "capture_current",
+  "automatic_rotation": false,
+  "fixed_installation_angle_check": false,
+  "fixed_target_reconnect_check": false,
+  "recapture_immediately_before_enable": true,
+  "kp": 20.0,
+  "kd": 1.5,
+  "failed_launch": "20261206_154806_275563",
+  "failed_launch_policy_trials": 0,
+  "confirmed_root_cause": "ValueError: CAN7 encoder is outside the installation startup path",
+  "failure_evidence": "validation/can7_startup_failure_20261206.txt",
+  "local_tests": {
+    "passed": 72,
+    "failed": 0,
+    "output": "72 passed in 0.77s",
+    "actuation": false
+  },
+  "vendor_callback_contract_check": {
+    "pass": true,
+    "real_can_sent": false,
+    "construction_angle_rad": -3.14,
+    "pre_enable_angle_rad": 4.1,
+    "first_packet_matches_live_encoder": true,
+    "vendor_sha256": "f62d45b93fc2e26ae224fa759d5a332c9b5b1b56f543e63e3a2a01556d92df2f"
+  },
+  "board_deployment": "complete",
+  "real_hold_validated": false,
+  "actuation_during_fix": false,
+  "git_commit": "not_performed",
+  "git_push": "not_performed",
+  "board_targeted_tests": {
+    "passed": 28,
+    "failed": 0,
+    "actuation": false
+  },
+  "board_manifest_check": "passed",
+  "sdk_python310_compile": "passed",
+  "board_model_check": "passed",
+  "board_vendor_contract_check": "passed; in-memory socket; no real CAN",
+  "backup": "evidence/can7_current_hold_v024_20261206"
+}

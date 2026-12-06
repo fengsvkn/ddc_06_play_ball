@@ -1,6 +1,6 @@
 # 剑玉 S600 视觉策略工程
 
-当前版本 **0.2.2 · 2026-12-06**。本项目整理现有视觉 ONNX、用户量化的 YOLO HBM、335L 标定、RGB轨迹估计和六轴真机推理入口。新版视觉适配、有限漏检预测、执行缓冲、异步日志和故障恢复工具已纳入工程；ONNX权重沿用原版本。
+当前版本 **0.2.4 · 2026-12-06**。本项目整理现有视觉 ONNX、用户量化的 YOLO HBM、335L 标定、RGB轨迹估计和六轴真机推理入口。新版视觉适配、有限漏检预测、执行缓冲、异步日志和故障恢复工具已纳入工程；ONNX权重沿用原版本。
 
 当前方案是实验版本，**真实接球成功尚未确认**。策略读取RGB检测和编码器构建的33维特征；单目三维位置包含摆动平面先验。它不是直接读取整帧RGB的端到端网络。完整说明见 [当前策略](docs/当前策略.md)，逐批结果见 [当前验证记录](validation/current_strategy_20261206.json)。
 
@@ -35,7 +35,7 @@ cd /home/sunrise/kendama/deployments/vision_rgb_encoder_20261206
 .venv/bin/python project/board/start_vision.py --actuate --trials 5
 ```
 
-慢速到初态后执行视觉策略，轮间自动回正并保持使能，CAN7固定。准备失败不计实际策略次数；视觉或控制故障可能提前结束批次。次数和退出码不代表成功次数。
+新控制器启动时读取CAN7当前编码器位置并保持：你摆到哪里就保持哪里，不自动转180°，不比较安装角度或旧标定角。随后慢速到六轴初态执行视觉策略，轮间自动回正并保持使能。复用已有控制器时延续原保持目标。准备失败不计实际策略次数；视觉或控制故障可能提前结束批次。次数和退出码不代表成功次数。
 
 仅显示真实RGB、检测轨迹和ONNX输出：
 
@@ -83,7 +83,7 @@ python -m venv .venv
 | `configs/runtime_s600.json` | tracked_image、漏检估计、30ms执行缓冲 |
 | `configs/calibration.json` | 335L 640×480内参、畸变及相机/基座位姿 |
 | `configs/control_s600.json` | 六轴home、IK、速度/加速度/jerk及ARM数值配置 |
-| `configs/hardware_profile.json` | 编码器映射、SDK/MIT参数、CAN7固定参考 |
+| `configs/hardware_profile.json` | 编码器映射、SDK/MIT参数、CAN7当前位置保持配置 |
 | `src/kendama` | 时间同步、几何/KF、漏检、ONNX、参考、执行与日志 |
 | `board` | SDK IPC、启动/恢复、实拍轨迹可视化与录像 |
 | `tests`、`validation` | 自动测试和按阶段保存的独立验证证据 |

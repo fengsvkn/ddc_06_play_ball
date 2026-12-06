@@ -10,7 +10,7 @@ from .contracts import jsonable
 from .pipeline import InferencePipeline
 from .ports.live_inputs import LiveInputs
 from .async_log import AsyncTextLog
-from .robot import bridge_environment,slow_path,ipc_socket_path,policy_transport_delay,policy_references
+from .robot import bridge_environment,slow_path,ipc_socket_path,policy_transport_delay,policy_references,sdk_exit_reason
 
 def measured_ball_settled(history,now,anchor,rope_length):
     rows=[r for r in history if r.get('valid') and now-.6<=r['t']<=now]
@@ -56,7 +56,7 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
         if epilog is not None:epilog.write(payload)
     def collect():
         if stop:raise RuntimeError('stop_requested')
-        if bridge is not None and bridge.poll() is not None:raise RuntimeError('SDK consumer exited')
+        if bridge is not None and bridge.poll() is not None:raise RuntimeError(sdk_exit_reason(out/'sdk.log'))
         if owner_pid is not None:os.kill(owner_pid,0)
         now=time.monotonic();processed,errors=source.drain(pipe,now);e=pipe.encoders.current(now)
         inputlog.write(json.dumps(jsonable({'time':now,**source.diagnostic(),'acquisition_errors':errors,
@@ -202,6 +202,7 @@ def batch_robot(project,board_config,out,trials=20,actuate=False,attach_control=
         report={'requested_trials':trials,'completed_trials':sum(e['policy_started'] for e in episodes),'preparation_attempts':len(episodes),'policy_executed_trials':sum(e['policy_started'] for e in episodes),
                 'episodes':episodes,'error':error,'elapsed_s':time.monotonic()-begin,'actuation_started':active,
                 'consumer_pid':owner_pid,'controller_owner':str(owner),'attached_existing_controller':bool(attach_control),'catch_success':None,
-                'ending':'brake and hold; supported release required','source_diagnostic':source.diagnostic()}
+                'ending':'brake and hold; supported release required' if active else 'controller activation not confirmed; inspect SDK log',
+                'source_diagnostic':source.diagnostic()}
         (out/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
     if error:raise RuntimeError(error)

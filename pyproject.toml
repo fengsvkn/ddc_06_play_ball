@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kendama-s600-inference"
-version = "0.2.2"
+version = "0.2.4"
 description = "RGB/encoder inference, shadow verification and S600 SDK control for kendama"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "opencv-python-headless>=4.8,<5", "onnxruntime>=1.18,<2", "ruckig==0.12.2", "mujoco==4.0.1"]

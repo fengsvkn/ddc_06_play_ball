@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/project/board/sdk_bridge.py", line 256, in <module>
+    if __name__=='__main__':main()
+  File "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/project/board/sdk_bridge.py", line 112, in main
+    initialization.check_start(raw7,limits[6][0])
+  File "/home/sunrise/kendama/deployments/vision_rgb_encoder_20261206/project/src/kendama/motor7.py", line 59, in check_start
+    raise ValueError('CAN7 encoder is outside the installation startup path')
+ValueError: CAN7 encoder is outside the installation startup path

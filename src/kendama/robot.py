@@ -3,6 +3,14 @@ from pathlib import Path
 import json,os,socket,subprocess,time,signal
 import numpy as np
 
+def sdk_exit_reason(log_path):
+    """Include the SDK's last error when startup exits before publishing status."""
+    try:
+        lines=Path(log_path).read_text(encoding='utf-8',errors='replace').splitlines()
+    except OSError:lines=[]
+    last=next((line.strip() for line in reversed(lines) if line.strip()),None)
+    return 'SDK consumer exited'+(': '+last if last else '; inspect sdk.log')
+
 def ipc_socket_path(owner):
     """Linux AF_UNIX names must fit sun_path even in deeply nested run folders."""
     import hashlib
@@ -69,7 +77,7 @@ def robot(project,board_config,out,actuate=False,prepare=False,prepare_only=Fals
     def collect():
         if stopped:raise RuntimeError('stop_requested')
         if bridge is not None:
-            if bridge.poll() is not None:raise RuntimeError('SDK consumer exited; inspect sdk.log')
+            if bridge.poll() is not None:raise RuntimeError(sdk_exit_reason(out/'sdk.log'))
             status_file=out/'consumer/status.json'
             if status_file.exists():
                 status=json.loads(status_file.read_text())
@@ -104,7 +112,7 @@ def robot(project,board_config,out,actuate=False,prepare=False,prepare_only=Fals
         bridge=subprocess.Popen(command,env=bridge_environment(config),stdout=consumer_log,stderr=subprocess.STDOUT)
         deadline=time.monotonic()+10
         while not (out/'consumer/status.json').exists():
-            if bridge.poll() is not None:raise RuntimeError('SDK consumer failed; inspect sdk.log')
+            if bridge.poll() is not None:raise RuntimeError(sdk_exit_reason(out/'sdk.log'))
             if time.monotonic()>deadline:raise RuntimeError('SDK consumer startup timed out')
             collect();time.sleep(.02)
         client=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);client.settimeout(.25);client.connect(str(ipc));actuation_started=actuate
